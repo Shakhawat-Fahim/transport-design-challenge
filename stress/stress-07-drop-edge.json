@@ -1,0 +1,31 @@
+{
+  "name": "stress-07-drop-edge",
+  "link_bps": 2000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 20000000,
+  "limit_ms": 120000,
+  "commands": [
+    {
+      "id": "in-flight",
+      "at_ms": 1950,
+      "ttl_ms": 1500
+    },
+    {
+      "id": "just-queued",
+      "at_ms": 1990,
+      "ttl_ms": 1500
+    },
+    {
+      "id": "during",
+      "at_ms": 2200,
+      "ttl_ms": 1500
+    }
+  ],
+  "outages": [
+    [
+      2000,
+      2500
+    ]
+  ]
+}

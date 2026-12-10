@@ -1,0 +1,26 @@
+{
+  "name": "stress-10-small-router",
+  "link_bps": 2000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 50000,
+  "upload_bytes": 20000000,
+  "limit_ms": 120000,
+  "commands": [
+    {
+      "id": "a",
+      "at_ms": 1500,
+      "ttl_ms": 850
+    },
+    {
+      "id": "b",
+      "at_ms": 10000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "c",
+      "at_ms": 50000,
+      "ttl_ms": 850
+    }
+  ],
+  "outages": []
+}

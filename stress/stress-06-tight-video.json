@@ -1,0 +1,66 @@
+{
+  "name": "stress-06-tight-video",
+  "link_bps": 2000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 60000000,
+  "limit_ms": 243000,
+  "commands": [
+    {
+      "id": "op-0",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "op-1",
+      "at_ms": 29000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "op-2",
+      "at_ms": 53000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "op-3",
+      "at_ms": 77000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "op-4",
+      "at_ms": 101000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "op-5",
+      "at_ms": 125000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "op-6",
+      "at_ms": 149000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "op-7",
+      "at_ms": 173000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "op-8",
+      "at_ms": 197000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "op-9",
+      "at_ms": 221000,
+      "ttl_ms": 850
+    }
+  ],
+  "outages": [
+    [
+      100000,
+      102000
+    ]
+  ]
+}

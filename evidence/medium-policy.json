@@ -1,0 +1,77 @@
+{
+  "scenario": "medium",
+  "policy": {
+    "bulk_rate_bps": 10000000,
+    "bulk_queue_bytes": 6000,
+    "control_first": true,
+    "on_disconnect": "hold"
+  },
+  "limit_ms": 200000,
+  "upload_bytes": 40000000,
+  "upload_received_bytes": 40000000,
+  "upload_complete_ms": 160060,
+  "upload_admitted_bytes": 40000000,
+  "peak_queue_bytes": 6200,
+  "commands": {
+    "log-gauge": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 1570,
+      "latency_ms": 70
+    },
+    "check-camera-late": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 75070,
+      "latency_ms": 70
+    }
+  },
+  "events": [
+    {
+      "at_ms": 1500,
+      "event": "command_created",
+      "command": "log-gauge"
+    },
+    {
+      "at_ms": 1500,
+      "event": "command_queued",
+      "command": "log-gauge",
+      "bytes_ahead": 3000
+    },
+    {
+      "at_ms": 1570,
+      "event": "command_delivered",
+      "command": "log-gauge"
+    },
+    {
+      "at_ms": 75000,
+      "event": "command_created",
+      "command": "check-camera-late"
+    },
+    {
+      "at_ms": 75000,
+      "event": "command_queued",
+      "command": "check-camera-late",
+      "bytes_ahead": 4000
+    },
+    {
+      "at_ms": 75070,
+      "event": "command_delivered",
+      "command": "check-camera-late"
+    },
+    {
+      "at_ms": 160060,
+      "event": "upload_complete",
+      "bytes": 40000000
+    }
+  ],
+  "command_metrics": {
+    "delivered": 2,
+    "expired": 0,
+    "dropped": 0,
+    "pending": 0,
+    "p50_ms": 70,
+    "p90_ms": 70,
+    "p99_ms": 70
+  }
+}

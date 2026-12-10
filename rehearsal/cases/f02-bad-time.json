@@ -1,0 +1,16 @@
+{
+  "name": "rc-bad",
+  "link_bps": 2000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 5000000,
+  "limit_ms": 40000,
+  "commands": [
+    {
+      "id": "a",
+      "at_ms": 1505,
+      "ttl_ms": 850
+    }
+  ],
+  "outages": []
+}

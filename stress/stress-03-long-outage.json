@@ -1,0 +1,36 @@
+{
+  "name": "stress-03-long-outage",
+  "link_bps": 2000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 20000000,
+  "limit_ms": 125000,
+  "commands": [
+    {
+      "id": "pre-drop",
+      "at_ms": 9950,
+      "ttl_ms": 20000
+    },
+    {
+      "id": "replay-tag",
+      "at_ms": 12000,
+      "ttl_ms": 20000
+    },
+    {
+      "id": "camera-status",
+      "at_ms": 15000,
+      "ttl_ms": 1000
+    },
+    {
+      "id": "after",
+      "at_ms": 26000,
+      "ttl_ms": 850
+    }
+  ],
+  "outages": [
+    [
+      10000,
+      25000
+    ]
+  ]
+}

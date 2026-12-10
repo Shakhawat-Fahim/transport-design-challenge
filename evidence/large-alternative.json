@@ -1,0 +1,2673 @@
+{
+  "scenario": "large",
+  "policy": {
+    "bulk_rate_bps": 100000000,
+    "bulk_queue_bytes": 30000,
+    "control_first": true,
+    "on_disconnect": "hold"
+  },
+  "limit_ms": 290000,
+  "upload_bytes": 60000000,
+  "upload_received_bytes": 60000000,
+  "upload_complete_ms": 240150,
+  "upload_admitted_bytes": 60000000,
+  "peak_queue_bytes": 30800,
+  "commands": {
+    "log-gauge": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 1660,
+      "latency_ms": 160
+    },
+    "operator-000": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 2160,
+      "latency_ms": 160
+    },
+    "operator-001": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 2170,
+      "latency_ms": 160
+    },
+    "operator-002": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 2190,
+      "latency_ms": 170
+    },
+    "operator-003": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 2190,
+      "latency_ms": 160
+    },
+    "operator-004": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 8160,
+      "latency_ms": 160
+    },
+    "operator-005": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 8180,
+      "latency_ms": 170
+    },
+    "operator-006": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 8190,
+      "latency_ms": 170
+    },
+    "operator-007": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 8200,
+      "latency_ms": 170
+    },
+    "operator-008": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 14160,
+      "latency_ms": 160
+    },
+    "operator-009": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 14180,
+      "latency_ms": 170
+    },
+    "operator-010": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 14180,
+      "latency_ms": 160
+    },
+    "operator-011": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 14200,
+      "latency_ms": 170
+    },
+    "operator-012": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 20160,
+      "latency_ms": 160
+    },
+    "operator-013": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 20170,
+      "latency_ms": 160
+    },
+    "operator-014": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 20180,
+      "latency_ms": 160
+    },
+    "operator-015": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 20200,
+      "latency_ms": 170
+    },
+    "operator-016": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 26170,
+      "latency_ms": 170
+    },
+    "operator-017": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 26170,
+      "latency_ms": 160
+    },
+    "operator-018": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 26190,
+      "latency_ms": 170
+    },
+    "operator-019": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 26200,
+      "latency_ms": 170
+    },
+    "operator-020": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 32160,
+      "latency_ms": 160
+    },
+    "operator-021": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 32170,
+      "latency_ms": 160
+    },
+    "operator-022": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 32190,
+      "latency_ms": 170
+    },
+    "operator-023": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 32190,
+      "latency_ms": 160
+    },
+    "operator-024": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 38160,
+      "latency_ms": 160
+    },
+    "operator-025": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 38180,
+      "latency_ms": 170
+    },
+    "operator-026": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 38190,
+      "latency_ms": 170
+    },
+    "operator-027": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 38200,
+      "latency_ms": 170
+    },
+    "operator-028": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 44160,
+      "latency_ms": 160
+    },
+    "operator-029": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 44180,
+      "latency_ms": 170
+    },
+    "operator-030": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 44180,
+      "latency_ms": 160
+    },
+    "operator-031": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 44200,
+      "latency_ms": 170
+    },
+    "operator-032": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 50160,
+      "latency_ms": 160
+    },
+    "operator-033": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 50170,
+      "latency_ms": 160
+    },
+    "operator-034": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 50180,
+      "latency_ms": 160
+    },
+    "operator-035": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 50200,
+      "latency_ms": 170
+    },
+    "operator-036": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 56170,
+      "latency_ms": 170
+    },
+    "operator-037": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 56170,
+      "latency_ms": 160
+    },
+    "operator-038": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 56190,
+      "latency_ms": 170
+    },
+    "operator-039": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 56200,
+      "latency_ms": 170
+    },
+    "operator-040": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 62160,
+      "latency_ms": 160
+    },
+    "operator-041": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 62170,
+      "latency_ms": 160
+    },
+    "operator-042": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 62190,
+      "latency_ms": 170
+    },
+    "operator-043": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 62190,
+      "latency_ms": 160
+    },
+    "operator-044": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 68160,
+      "latency_ms": 160
+    },
+    "operator-045": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 68180,
+      "latency_ms": 170
+    },
+    "operator-046": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 68190,
+      "latency_ms": 170
+    },
+    "operator-047": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 68200,
+      "latency_ms": 170
+    },
+    "operator-048": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 74160,
+      "latency_ms": 160
+    },
+    "operator-049": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 74180,
+      "latency_ms": 170
+    },
+    "operator-050": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 74180,
+      "latency_ms": 160
+    },
+    "operator-051": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 74200,
+      "latency_ms": 170
+    },
+    "operator-052": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 80160,
+      "latency_ms": 160
+    },
+    "operator-053": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 80170,
+      "latency_ms": 160
+    },
+    "operator-054": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 80180,
+      "latency_ms": 160
+    },
+    "operator-055": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 80200,
+      "latency_ms": 170
+    },
+    "operator-056": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 86170,
+      "latency_ms": 170
+    },
+    "operator-057": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 86170,
+      "latency_ms": 160
+    },
+    "operator-058": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 86190,
+      "latency_ms": 170
+    },
+    "operator-059": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 86200,
+      "latency_ms": 170
+    },
+    "operator-060": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 92160,
+      "latency_ms": 160
+    },
+    "operator-061": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 92170,
+      "latency_ms": 160
+    },
+    "operator-062": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 92190,
+      "latency_ms": 170
+    },
+    "operator-063": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 92190,
+      "latency_ms": 160
+    },
+    "operator-064": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 98160,
+      "latency_ms": 160
+    },
+    "operator-065": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 98180,
+      "latency_ms": 170
+    },
+    "operator-066": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 98190,
+      "latency_ms": 170
+    },
+    "operator-067": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 98200,
+      "latency_ms": 170
+    },
+    "operator-068": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 104160,
+      "latency_ms": 160
+    },
+    "operator-069": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 104180,
+      "latency_ms": 170
+    },
+    "operator-070": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 104180,
+      "latency_ms": 160
+    },
+    "operator-071": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 104200,
+      "latency_ms": 170
+    },
+    "operator-072": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 110160,
+      "latency_ms": 160
+    },
+    "operator-073": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 110170,
+      "latency_ms": 160
+    },
+    "operator-074": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 110180,
+      "latency_ms": 160
+    },
+    "operator-075": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 110200,
+      "latency_ms": 170
+    },
+    "operator-076": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 116170,
+      "latency_ms": 170
+    },
+    "operator-077": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 116170,
+      "latency_ms": 160
+    },
+    "operator-078": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 116190,
+      "latency_ms": 170
+    },
+    "operator-079": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 116200,
+      "latency_ms": 170
+    },
+    "operator-080": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 122160,
+      "latency_ms": 160
+    },
+    "operator-081": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 122170,
+      "latency_ms": 160
+    },
+    "operator-082": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 122190,
+      "latency_ms": 170
+    },
+    "operator-083": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 122190,
+      "latency_ms": 160
+    },
+    "operator-084": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 128160,
+      "latency_ms": 160
+    },
+    "operator-085": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 128180,
+      "latency_ms": 170
+    },
+    "operator-086": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 128190,
+      "latency_ms": 170
+    },
+    "operator-087": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 128200,
+      "latency_ms": 170
+    },
+    "operator-088": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 134160,
+      "latency_ms": 160
+    },
+    "operator-089": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 134180,
+      "latency_ms": 170
+    },
+    "operator-090": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 134180,
+      "latency_ms": 160
+    },
+    "operator-091": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 134200,
+      "latency_ms": 170
+    },
+    "operator-092": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 140160,
+      "latency_ms": 160
+    },
+    "operator-093": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 140170,
+      "latency_ms": 160
+    },
+    "operator-094": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 140180,
+      "latency_ms": 160
+    },
+    "operator-095": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 140200,
+      "latency_ms": 170
+    },
+    "operator-096": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 146170,
+      "latency_ms": 170
+    },
+    "operator-097": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 146170,
+      "latency_ms": 160
+    },
+    "operator-098": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 146190,
+      "latency_ms": 170
+    },
+    "operator-099": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 146200,
+      "latency_ms": 170
+    },
+    "operator-100": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 152160,
+      "latency_ms": 160
+    },
+    "operator-101": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 152170,
+      "latency_ms": 160
+    },
+    "operator-102": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 152190,
+      "latency_ms": 170
+    },
+    "operator-103": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 152190,
+      "latency_ms": 160
+    },
+    "operator-104": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 158160,
+      "latency_ms": 160
+    },
+    "operator-105": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 158180,
+      "latency_ms": 170
+    },
+    "operator-106": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 158190,
+      "latency_ms": 170
+    },
+    "operator-107": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 158200,
+      "latency_ms": 170
+    },
+    "operator-108": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 164160,
+      "latency_ms": 160
+    },
+    "operator-109": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 164180,
+      "latency_ms": 170
+    },
+    "operator-110": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 164180,
+      "latency_ms": 160
+    },
+    "operator-111": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 164200,
+      "latency_ms": 170
+    },
+    "operator-112": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 170160,
+      "latency_ms": 160
+    },
+    "operator-113": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 170170,
+      "latency_ms": 160
+    },
+    "operator-114": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 170180,
+      "latency_ms": 160
+    },
+    "operator-115": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 170200,
+      "latency_ms": 170
+    },
+    "operator-116": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 176170,
+      "latency_ms": 170
+    },
+    "operator-117": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 176170,
+      "latency_ms": 160
+    },
+    "check-camera-late": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 180160,
+      "latency_ms": 160
+    }
+  },
+  "events": [
+    {
+      "at_ms": 1500,
+      "event": "command_created",
+      "command": "log-gauge"
+    },
+    {
+      "at_ms": 1500,
+      "event": "command_queued",
+      "command": "log-gauge",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 1660,
+      "event": "command_delivered",
+      "command": "log-gauge"
+    },
+    {
+      "at_ms": 2000,
+      "event": "command_created",
+      "command": "operator-000"
+    },
+    {
+      "at_ms": 2000,
+      "event": "command_queued",
+      "command": "operator-000",
+      "bytes_ahead": 28000
+    },
+    {
+      "at_ms": 2010,
+      "event": "command_created",
+      "command": "operator-001"
+    },
+    {
+      "at_ms": 2010,
+      "event": "command_queued",
+      "command": "operator-001",
+      "bytes_ahead": 27200
+    },
+    {
+      "at_ms": 2020,
+      "event": "command_created",
+      "command": "operator-002"
+    },
+    {
+      "at_ms": 2020,
+      "event": "command_queued",
+      "command": "operator-002",
+      "bytes_ahead": 28400
+    },
+    {
+      "at_ms": 2030,
+      "event": "command_created",
+      "command": "operator-003"
+    },
+    {
+      "at_ms": 2030,
+      "event": "command_queued",
+      "command": "operator-003",
+      "bytes_ahead": 27600
+    },
+    {
+      "at_ms": 2160,
+      "event": "command_delivered",
+      "command": "operator-000"
+    },
+    {
+      "at_ms": 2170,
+      "event": "command_delivered",
+      "command": "operator-001"
+    },
+    {
+      "at_ms": 2190,
+      "event": "command_delivered",
+      "command": "operator-002"
+    },
+    {
+      "at_ms": 2190,
+      "event": "command_delivered",
+      "command": "operator-003"
+    },
+    {
+      "at_ms": 8000,
+      "event": "command_created",
+      "command": "operator-004"
+    },
+    {
+      "at_ms": 8000,
+      "event": "command_queued",
+      "command": "operator-004",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 8010,
+      "event": "command_created",
+      "command": "operator-005"
+    },
+    {
+      "at_ms": 8010,
+      "event": "command_queued",
+      "command": "operator-005",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 8020,
+      "event": "command_created",
+      "command": "operator-006"
+    },
+    {
+      "at_ms": 8020,
+      "event": "command_queued",
+      "command": "operator-006",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 8030,
+      "event": "command_created",
+      "command": "operator-007"
+    },
+    {
+      "at_ms": 8030,
+      "event": "command_queued",
+      "command": "operator-007",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 8160,
+      "event": "command_delivered",
+      "command": "operator-004"
+    },
+    {
+      "at_ms": 8180,
+      "event": "command_delivered",
+      "command": "operator-005"
+    },
+    {
+      "at_ms": 8190,
+      "event": "command_delivered",
+      "command": "operator-006"
+    },
+    {
+      "at_ms": 8200,
+      "event": "command_delivered",
+      "command": "operator-007"
+    },
+    {
+      "at_ms": 14000,
+      "event": "command_created",
+      "command": "operator-008"
+    },
+    {
+      "at_ms": 14000,
+      "event": "command_queued",
+      "command": "operator-008",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 14010,
+      "event": "command_created",
+      "command": "operator-009"
+    },
+    {
+      "at_ms": 14010,
+      "event": "command_queued",
+      "command": "operator-009",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 14020,
+      "event": "command_created",
+      "command": "operator-010"
+    },
+    {
+      "at_ms": 14020,
+      "event": "command_queued",
+      "command": "operator-010",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 14030,
+      "event": "command_created",
+      "command": "operator-011"
+    },
+    {
+      "at_ms": 14030,
+      "event": "command_queued",
+      "command": "operator-011",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 14160,
+      "event": "command_delivered",
+      "command": "operator-008"
+    },
+    {
+      "at_ms": 14180,
+      "event": "command_delivered",
+      "command": "operator-009"
+    },
+    {
+      "at_ms": 14180,
+      "event": "command_delivered",
+      "command": "operator-010"
+    },
+    {
+      "at_ms": 14200,
+      "event": "command_delivered",
+      "command": "operator-011"
+    },
+    {
+      "at_ms": 20000,
+      "event": "command_created",
+      "command": "operator-012"
+    },
+    {
+      "at_ms": 20000,
+      "event": "command_queued",
+      "command": "operator-012",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 20010,
+      "event": "command_created",
+      "command": "operator-013"
+    },
+    {
+      "at_ms": 20010,
+      "event": "command_queued",
+      "command": "operator-013",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 20020,
+      "event": "command_created",
+      "command": "operator-014"
+    },
+    {
+      "at_ms": 20020,
+      "event": "command_queued",
+      "command": "operator-014",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 20030,
+      "event": "command_created",
+      "command": "operator-015"
+    },
+    {
+      "at_ms": 20030,
+      "event": "command_queued",
+      "command": "operator-015",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 20160,
+      "event": "command_delivered",
+      "command": "operator-012"
+    },
+    {
+      "at_ms": 20170,
+      "event": "command_delivered",
+      "command": "operator-013"
+    },
+    {
+      "at_ms": 20180,
+      "event": "command_delivered",
+      "command": "operator-014"
+    },
+    {
+      "at_ms": 20200,
+      "event": "command_delivered",
+      "command": "operator-015"
+    },
+    {
+      "at_ms": 26000,
+      "event": "command_created",
+      "command": "operator-016"
+    },
+    {
+      "at_ms": 26000,
+      "event": "command_queued",
+      "command": "operator-016",
+      "bytes_ahead": 28000
+    },
+    {
+      "at_ms": 26010,
+      "event": "command_created",
+      "command": "operator-017"
+    },
+    {
+      "at_ms": 26010,
+      "event": "command_queued",
+      "command": "operator-017",
+      "bytes_ahead": 27200
+    },
+    {
+      "at_ms": 26020,
+      "event": "command_created",
+      "command": "operator-018"
+    },
+    {
+      "at_ms": 26020,
+      "event": "command_queued",
+      "command": "operator-018",
+      "bytes_ahead": 28400
+    },
+    {
+      "at_ms": 26030,
+      "event": "command_created",
+      "command": "operator-019"
+    },
+    {
+      "at_ms": 26030,
+      "event": "command_queued",
+      "command": "operator-019",
+      "bytes_ahead": 27600
+    },
+    {
+      "at_ms": 26170,
+      "event": "command_delivered",
+      "command": "operator-016"
+    },
+    {
+      "at_ms": 26170,
+      "event": "command_delivered",
+      "command": "operator-017"
+    },
+    {
+      "at_ms": 26190,
+      "event": "command_delivered",
+      "command": "operator-018"
+    },
+    {
+      "at_ms": 26200,
+      "event": "command_delivered",
+      "command": "operator-019"
+    },
+    {
+      "at_ms": 32000,
+      "event": "command_created",
+      "command": "operator-020"
+    },
+    {
+      "at_ms": 32000,
+      "event": "command_queued",
+      "command": "operator-020",
+      "bytes_ahead": 28000
+    },
+    {
+      "at_ms": 32010,
+      "event": "command_created",
+      "command": "operator-021"
+    },
+    {
+      "at_ms": 32010,
+      "event": "command_queued",
+      "command": "operator-021",
+      "bytes_ahead": 27200
+    },
+    {
+      "at_ms": 32020,
+      "event": "command_created",
+      "command": "operator-022"
+    },
+    {
+      "at_ms": 32020,
+      "event": "command_queued",
+      "command": "operator-022",
+      "bytes_ahead": 28400
+    },
+    {
+      "at_ms": 32030,
+      "event": "command_created",
+      "command": "operator-023"
+    },
+    {
+      "at_ms": 32030,
+      "event": "command_queued",
+      "command": "operator-023",
+      "bytes_ahead": 27600
+    },
+    {
+      "at_ms": 32160,
+      "event": "command_delivered",
+      "command": "operator-020"
+    },
+    {
+      "at_ms": 32170,
+      "event": "command_delivered",
+      "command": "operator-021"
+    },
+    {
+      "at_ms": 32190,
+      "event": "command_delivered",
+      "command": "operator-022"
+    },
+    {
+      "at_ms": 32190,
+      "event": "command_delivered",
+      "command": "operator-023"
+    },
+    {
+      "at_ms": 38000,
+      "event": "command_created",
+      "command": "operator-024"
+    },
+    {
+      "at_ms": 38000,
+      "event": "command_queued",
+      "command": "operator-024",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 38010,
+      "event": "command_created",
+      "command": "operator-025"
+    },
+    {
+      "at_ms": 38010,
+      "event": "command_queued",
+      "command": "operator-025",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 38020,
+      "event": "command_created",
+      "command": "operator-026"
+    },
+    {
+      "at_ms": 38020,
+      "event": "command_queued",
+      "command": "operator-026",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 38030,
+      "event": "command_created",
+      "command": "operator-027"
+    },
+    {
+      "at_ms": 38030,
+      "event": "command_queued",
+      "command": "operator-027",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 38160,
+      "event": "command_delivered",
+      "command": "operator-024"
+    },
+    {
+      "at_ms": 38180,
+      "event": "command_delivered",
+      "command": "operator-025"
+    },
+    {
+      "at_ms": 38190,
+      "event": "command_delivered",
+      "command": "operator-026"
+    },
+    {
+      "at_ms": 38200,
+      "event": "command_delivered",
+      "command": "operator-027"
+    },
+    {
+      "at_ms": 44000,
+      "event": "command_created",
+      "command": "operator-028"
+    },
+    {
+      "at_ms": 44000,
+      "event": "command_queued",
+      "command": "operator-028",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 44010,
+      "event": "command_created",
+      "command": "operator-029"
+    },
+    {
+      "at_ms": 44010,
+      "event": "command_queued",
+      "command": "operator-029",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 44020,
+      "event": "command_created",
+      "command": "operator-030"
+    },
+    {
+      "at_ms": 44020,
+      "event": "command_queued",
+      "command": "operator-030",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 44030,
+      "event": "command_created",
+      "command": "operator-031"
+    },
+    {
+      "at_ms": 44030,
+      "event": "command_queued",
+      "command": "operator-031",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 44160,
+      "event": "command_delivered",
+      "command": "operator-028"
+    },
+    {
+      "at_ms": 44180,
+      "event": "command_delivered",
+      "command": "operator-029"
+    },
+    {
+      "at_ms": 44180,
+      "event": "command_delivered",
+      "command": "operator-030"
+    },
+    {
+      "at_ms": 44200,
+      "event": "command_delivered",
+      "command": "operator-031"
+    },
+    {
+      "at_ms": 50000,
+      "event": "command_created",
+      "command": "operator-032"
+    },
+    {
+      "at_ms": 50000,
+      "event": "command_queued",
+      "command": "operator-032",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 50010,
+      "event": "command_created",
+      "command": "operator-033"
+    },
+    {
+      "at_ms": 50010,
+      "event": "command_queued",
+      "command": "operator-033",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 50020,
+      "event": "command_created",
+      "command": "operator-034"
+    },
+    {
+      "at_ms": 50020,
+      "event": "command_queued",
+      "command": "operator-034",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 50030,
+      "event": "command_created",
+      "command": "operator-035"
+    },
+    {
+      "at_ms": 50030,
+      "event": "command_queued",
+      "command": "operator-035",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 50160,
+      "event": "command_delivered",
+      "command": "operator-032"
+    },
+    {
+      "at_ms": 50170,
+      "event": "command_delivered",
+      "command": "operator-033"
+    },
+    {
+      "at_ms": 50180,
+      "event": "command_delivered",
+      "command": "operator-034"
+    },
+    {
+      "at_ms": 50200,
+      "event": "command_delivered",
+      "command": "operator-035"
+    },
+    {
+      "at_ms": 56000,
+      "event": "command_created",
+      "command": "operator-036"
+    },
+    {
+      "at_ms": 56000,
+      "event": "command_queued",
+      "command": "operator-036",
+      "bytes_ahead": 28000
+    },
+    {
+      "at_ms": 56010,
+      "event": "command_created",
+      "command": "operator-037"
+    },
+    {
+      "at_ms": 56010,
+      "event": "command_queued",
+      "command": "operator-037",
+      "bytes_ahead": 27200
+    },
+    {
+      "at_ms": 56020,
+      "event": "command_created",
+      "command": "operator-038"
+    },
+    {
+      "at_ms": 56020,
+      "event": "command_queued",
+      "command": "operator-038",
+      "bytes_ahead": 28400
+    },
+    {
+      "at_ms": 56030,
+      "event": "command_created",
+      "command": "operator-039"
+    },
+    {
+      "at_ms": 56030,
+      "event": "command_queued",
+      "command": "operator-039",
+      "bytes_ahead": 27600
+    },
+    {
+      "at_ms": 56170,
+      "event": "command_delivered",
+      "command": "operator-036"
+    },
+    {
+      "at_ms": 56170,
+      "event": "command_delivered",
+      "command": "operator-037"
+    },
+    {
+      "at_ms": 56190,
+      "event": "command_delivered",
+      "command": "operator-038"
+    },
+    {
+      "at_ms": 56200,
+      "event": "command_delivered",
+      "command": "operator-039"
+    },
+    {
+      "at_ms": 62000,
+      "event": "command_created",
+      "command": "operator-040"
+    },
+    {
+      "at_ms": 62000,
+      "event": "command_queued",
+      "command": "operator-040",
+      "bytes_ahead": 28000
+    },
+    {
+      "at_ms": 62010,
+      "event": "command_created",
+      "command": "operator-041"
+    },
+    {
+      "at_ms": 62010,
+      "event": "command_queued",
+      "command": "operator-041",
+      "bytes_ahead": 27200
+    },
+    {
+      "at_ms": 62020,
+      "event": "command_created",
+      "command": "operator-042"
+    },
+    {
+      "at_ms": 62020,
+      "event": "command_queued",
+      "command": "operator-042",
+      "bytes_ahead": 28400
+    },
+    {
+      "at_ms": 62030,
+      "event": "command_created",
+      "command": "operator-043"
+    },
+    {
+      "at_ms": 62030,
+      "event": "command_queued",
+      "command": "operator-043",
+      "bytes_ahead": 27600
+    },
+    {
+      "at_ms": 62160,
+      "event": "command_delivered",
+      "command": "operator-040"
+    },
+    {
+      "at_ms": 62170,
+      "event": "command_delivered",
+      "command": "operator-041"
+    },
+    {
+      "at_ms": 62190,
+      "event": "command_delivered",
+      "command": "operator-042"
+    },
+    {
+      "at_ms": 62190,
+      "event": "command_delivered",
+      "command": "operator-043"
+    },
+    {
+      "at_ms": 68000,
+      "event": "command_created",
+      "command": "operator-044"
+    },
+    {
+      "at_ms": 68000,
+      "event": "command_queued",
+      "command": "operator-044",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 68010,
+      "event": "command_created",
+      "command": "operator-045"
+    },
+    {
+      "at_ms": 68010,
+      "event": "command_queued",
+      "command": "operator-045",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 68020,
+      "event": "command_created",
+      "command": "operator-046"
+    },
+    {
+      "at_ms": 68020,
+      "event": "command_queued",
+      "command": "operator-046",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 68030,
+      "event": "command_created",
+      "command": "operator-047"
+    },
+    {
+      "at_ms": 68030,
+      "event": "command_queued",
+      "command": "operator-047",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 68160,
+      "event": "command_delivered",
+      "command": "operator-044"
+    },
+    {
+      "at_ms": 68180,
+      "event": "command_delivered",
+      "command": "operator-045"
+    },
+    {
+      "at_ms": 68190,
+      "event": "command_delivered",
+      "command": "operator-046"
+    },
+    {
+      "at_ms": 68200,
+      "event": "command_delivered",
+      "command": "operator-047"
+    },
+    {
+      "at_ms": 74000,
+      "event": "command_created",
+      "command": "operator-048"
+    },
+    {
+      "at_ms": 74000,
+      "event": "command_queued",
+      "command": "operator-048",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 74010,
+      "event": "command_created",
+      "command": "operator-049"
+    },
+    {
+      "at_ms": 74010,
+      "event": "command_queued",
+      "command": "operator-049",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 74020,
+      "event": "command_created",
+      "command": "operator-050"
+    },
+    {
+      "at_ms": 74020,
+      "event": "command_queued",
+      "command": "operator-050",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 74030,
+      "event": "command_created",
+      "command": "operator-051"
+    },
+    {
+      "at_ms": 74030,
+      "event": "command_queued",
+      "command": "operator-051",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 74160,
+      "event": "command_delivered",
+      "command": "operator-048"
+    },
+    {
+      "at_ms": 74180,
+      "event": "command_delivered",
+      "command": "operator-049"
+    },
+    {
+      "at_ms": 74180,
+      "event": "command_delivered",
+      "command": "operator-050"
+    },
+    {
+      "at_ms": 74200,
+      "event": "command_delivered",
+      "command": "operator-051"
+    },
+    {
+      "at_ms": 80000,
+      "event": "command_created",
+      "command": "operator-052"
+    },
+    {
+      "at_ms": 80000,
+      "event": "command_queued",
+      "command": "operator-052",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 80010,
+      "event": "command_created",
+      "command": "operator-053"
+    },
+    {
+      "at_ms": 80010,
+      "event": "command_queued",
+      "command": "operator-053",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 80020,
+      "event": "command_created",
+      "command": "operator-054"
+    },
+    {
+      "at_ms": 80020,
+      "event": "command_queued",
+      "command": "operator-054",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 80030,
+      "event": "command_created",
+      "command": "operator-055"
+    },
+    {
+      "at_ms": 80030,
+      "event": "command_queued",
+      "command": "operator-055",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 80160,
+      "event": "command_delivered",
+      "command": "operator-052"
+    },
+    {
+      "at_ms": 80170,
+      "event": "command_delivered",
+      "command": "operator-053"
+    },
+    {
+      "at_ms": 80180,
+      "event": "command_delivered",
+      "command": "operator-054"
+    },
+    {
+      "at_ms": 80200,
+      "event": "command_delivered",
+      "command": "operator-055"
+    },
+    {
+      "at_ms": 86000,
+      "event": "command_created",
+      "command": "operator-056"
+    },
+    {
+      "at_ms": 86000,
+      "event": "command_queued",
+      "command": "operator-056",
+      "bytes_ahead": 28000
+    },
+    {
+      "at_ms": 86010,
+      "event": "command_created",
+      "command": "operator-057"
+    },
+    {
+      "at_ms": 86010,
+      "event": "command_queued",
+      "command": "operator-057",
+      "bytes_ahead": 27200
+    },
+    {
+      "at_ms": 86020,
+      "event": "command_created",
+      "command": "operator-058"
+    },
+    {
+      "at_ms": 86020,
+      "event": "command_queued",
+      "command": "operator-058",
+      "bytes_ahead": 28400
+    },
+    {
+      "at_ms": 86030,
+      "event": "command_created",
+      "command": "operator-059"
+    },
+    {
+      "at_ms": 86030,
+      "event": "command_queued",
+      "command": "operator-059",
+      "bytes_ahead": 27600
+    },
+    {
+      "at_ms": 86170,
+      "event": "command_delivered",
+      "command": "operator-056"
+    },
+    {
+      "at_ms": 86170,
+      "event": "command_delivered",
+      "command": "operator-057"
+    },
+    {
+      "at_ms": 86190,
+      "event": "command_delivered",
+      "command": "operator-058"
+    },
+    {
+      "at_ms": 86200,
+      "event": "command_delivered",
+      "command": "operator-059"
+    },
+    {
+      "at_ms": 92000,
+      "event": "command_created",
+      "command": "operator-060"
+    },
+    {
+      "at_ms": 92000,
+      "event": "command_queued",
+      "command": "operator-060",
+      "bytes_ahead": 28000
+    },
+    {
+      "at_ms": 92010,
+      "event": "command_created",
+      "command": "operator-061"
+    },
+    {
+      "at_ms": 92010,
+      "event": "command_queued",
+      "command": "operator-061",
+      "bytes_ahead": 27200
+    },
+    {
+      "at_ms": 92020,
+      "event": "command_created",
+      "command": "operator-062"
+    },
+    {
+      "at_ms": 92020,
+      "event": "command_queued",
+      "command": "operator-062",
+      "bytes_ahead": 28400
+    },
+    {
+      "at_ms": 92030,
+      "event": "command_created",
+      "command": "operator-063"
+    },
+    {
+      "at_ms": 92030,
+      "event": "command_queued",
+      "command": "operator-063",
+      "bytes_ahead": 27600
+    },
+    {
+      "at_ms": 92160,
+      "event": "command_delivered",
+      "command": "operator-060"
+    },
+    {
+      "at_ms": 92170,
+      "event": "command_delivered",
+      "command": "operator-061"
+    },
+    {
+      "at_ms": 92190,
+      "event": "command_delivered",
+      "command": "operator-062"
+    },
+    {
+      "at_ms": 92190,
+      "event": "command_delivered",
+      "command": "operator-063"
+    },
+    {
+      "at_ms": 98000,
+      "event": "command_created",
+      "command": "operator-064"
+    },
+    {
+      "at_ms": 98000,
+      "event": "command_queued",
+      "command": "operator-064",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 98010,
+      "event": "command_created",
+      "command": "operator-065"
+    },
+    {
+      "at_ms": 98010,
+      "event": "command_queued",
+      "command": "operator-065",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 98020,
+      "event": "command_created",
+      "command": "operator-066"
+    },
+    {
+      "at_ms": 98020,
+      "event": "command_queued",
+      "command": "operator-066",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 98030,
+      "event": "command_created",
+      "command": "operator-067"
+    },
+    {
+      "at_ms": 98030,
+      "event": "command_queued",
+      "command": "operator-067",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 98160,
+      "event": "command_delivered",
+      "command": "operator-064"
+    },
+    {
+      "at_ms": 98180,
+      "event": "command_delivered",
+      "command": "operator-065"
+    },
+    {
+      "at_ms": 98190,
+      "event": "command_delivered",
+      "command": "operator-066"
+    },
+    {
+      "at_ms": 98200,
+      "event": "command_delivered",
+      "command": "operator-067"
+    },
+    {
+      "at_ms": 104000,
+      "event": "command_created",
+      "command": "operator-068"
+    },
+    {
+      "at_ms": 104000,
+      "event": "command_queued",
+      "command": "operator-068",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 104010,
+      "event": "command_created",
+      "command": "operator-069"
+    },
+    {
+      "at_ms": 104010,
+      "event": "command_queued",
+      "command": "operator-069",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 104020,
+      "event": "command_created",
+      "command": "operator-070"
+    },
+    {
+      "at_ms": 104020,
+      "event": "command_queued",
+      "command": "operator-070",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 104030,
+      "event": "command_created",
+      "command": "operator-071"
+    },
+    {
+      "at_ms": 104030,
+      "event": "command_queued",
+      "command": "operator-071",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 104160,
+      "event": "command_delivered",
+      "command": "operator-068"
+    },
+    {
+      "at_ms": 104180,
+      "event": "command_delivered",
+      "command": "operator-069"
+    },
+    {
+      "at_ms": 104180,
+      "event": "command_delivered",
+      "command": "operator-070"
+    },
+    {
+      "at_ms": 104200,
+      "event": "command_delivered",
+      "command": "operator-071"
+    },
+    {
+      "at_ms": 110000,
+      "event": "command_created",
+      "command": "operator-072"
+    },
+    {
+      "at_ms": 110000,
+      "event": "command_queued",
+      "command": "operator-072",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 110010,
+      "event": "command_created",
+      "command": "operator-073"
+    },
+    {
+      "at_ms": 110010,
+      "event": "command_queued",
+      "command": "operator-073",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 110020,
+      "event": "command_created",
+      "command": "operator-074"
+    },
+    {
+      "at_ms": 110020,
+      "event": "command_queued",
+      "command": "operator-074",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 110030,
+      "event": "command_created",
+      "command": "operator-075"
+    },
+    {
+      "at_ms": 110030,
+      "event": "command_queued",
+      "command": "operator-075",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 110160,
+      "event": "command_delivered",
+      "command": "operator-072"
+    },
+    {
+      "at_ms": 110170,
+      "event": "command_delivered",
+      "command": "operator-073"
+    },
+    {
+      "at_ms": 110180,
+      "event": "command_delivered",
+      "command": "operator-074"
+    },
+    {
+      "at_ms": 110200,
+      "event": "command_delivered",
+      "command": "operator-075"
+    },
+    {
+      "at_ms": 116000,
+      "event": "command_created",
+      "command": "operator-076"
+    },
+    {
+      "at_ms": 116000,
+      "event": "command_queued",
+      "command": "operator-076",
+      "bytes_ahead": 28000
+    },
+    {
+      "at_ms": 116010,
+      "event": "command_created",
+      "command": "operator-077"
+    },
+    {
+      "at_ms": 116010,
+      "event": "command_queued",
+      "command": "operator-077",
+      "bytes_ahead": 27200
+    },
+    {
+      "at_ms": 116020,
+      "event": "command_created",
+      "command": "operator-078"
+    },
+    {
+      "at_ms": 116020,
+      "event": "command_queued",
+      "command": "operator-078",
+      "bytes_ahead": 28400
+    },
+    {
+      "at_ms": 116030,
+      "event": "command_created",
+      "command": "operator-079"
+    },
+    {
+      "at_ms": 116030,
+      "event": "command_queued",
+      "command": "operator-079",
+      "bytes_ahead": 27600
+    },
+    {
+      "at_ms": 116170,
+      "event": "command_delivered",
+      "command": "operator-076"
+    },
+    {
+      "at_ms": 116170,
+      "event": "command_delivered",
+      "command": "operator-077"
+    },
+    {
+      "at_ms": 116190,
+      "event": "command_delivered",
+      "command": "operator-078"
+    },
+    {
+      "at_ms": 116200,
+      "event": "command_delivered",
+      "command": "operator-079"
+    },
+    {
+      "at_ms": 122000,
+      "event": "command_created",
+      "command": "operator-080"
+    },
+    {
+      "at_ms": 122000,
+      "event": "command_queued",
+      "command": "operator-080",
+      "bytes_ahead": 28000
+    },
+    {
+      "at_ms": 122010,
+      "event": "command_created",
+      "command": "operator-081"
+    },
+    {
+      "at_ms": 122010,
+      "event": "command_queued",
+      "command": "operator-081",
+      "bytes_ahead": 27200
+    },
+    {
+      "at_ms": 122020,
+      "event": "command_created",
+      "command": "operator-082"
+    },
+    {
+      "at_ms": 122020,
+      "event": "command_queued",
+      "command": "operator-082",
+      "bytes_ahead": 28400
+    },
+    {
+      "at_ms": 122030,
+      "event": "command_created",
+      "command": "operator-083"
+    },
+    {
+      "at_ms": 122030,
+      "event": "command_queued",
+      "command": "operator-083",
+      "bytes_ahead": 27600
+    },
+    {
+      "at_ms": 122160,
+      "event": "command_delivered",
+      "command": "operator-080"
+    },
+    {
+      "at_ms": 122170,
+      "event": "command_delivered",
+      "command": "operator-081"
+    },
+    {
+      "at_ms": 122190,
+      "event": "command_delivered",
+      "command": "operator-082"
+    },
+    {
+      "at_ms": 122190,
+      "event": "command_delivered",
+      "command": "operator-083"
+    },
+    {
+      "at_ms": 128000,
+      "event": "command_created",
+      "command": "operator-084"
+    },
+    {
+      "at_ms": 128000,
+      "event": "command_queued",
+      "command": "operator-084",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 128010,
+      "event": "command_created",
+      "command": "operator-085"
+    },
+    {
+      "at_ms": 128010,
+      "event": "command_queued",
+      "command": "operator-085",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 128020,
+      "event": "command_created",
+      "command": "operator-086"
+    },
+    {
+      "at_ms": 128020,
+      "event": "command_queued",
+      "command": "operator-086",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 128030,
+      "event": "command_created",
+      "command": "operator-087"
+    },
+    {
+      "at_ms": 128030,
+      "event": "command_queued",
+      "command": "operator-087",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 128160,
+      "event": "command_delivered",
+      "command": "operator-084"
+    },
+    {
+      "at_ms": 128180,
+      "event": "command_delivered",
+      "command": "operator-085"
+    },
+    {
+      "at_ms": 128190,
+      "event": "command_delivered",
+      "command": "operator-086"
+    },
+    {
+      "at_ms": 128200,
+      "event": "command_delivered",
+      "command": "operator-087"
+    },
+    {
+      "at_ms": 134000,
+      "event": "command_created",
+      "command": "operator-088"
+    },
+    {
+      "at_ms": 134000,
+      "event": "command_queued",
+      "command": "operator-088",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 134010,
+      "event": "command_created",
+      "command": "operator-089"
+    },
+    {
+      "at_ms": 134010,
+      "event": "command_queued",
+      "command": "operator-089",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 134020,
+      "event": "command_created",
+      "command": "operator-090"
+    },
+    {
+      "at_ms": 134020,
+      "event": "command_queued",
+      "command": "operator-090",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 134030,
+      "event": "command_created",
+      "command": "operator-091"
+    },
+    {
+      "at_ms": 134030,
+      "event": "command_queued",
+      "command": "operator-091",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 134160,
+      "event": "command_delivered",
+      "command": "operator-088"
+    },
+    {
+      "at_ms": 134180,
+      "event": "command_delivered",
+      "command": "operator-089"
+    },
+    {
+      "at_ms": 134180,
+      "event": "command_delivered",
+      "command": "operator-090"
+    },
+    {
+      "at_ms": 134200,
+      "event": "command_delivered",
+      "command": "operator-091"
+    },
+    {
+      "at_ms": 140000,
+      "event": "command_created",
+      "command": "operator-092"
+    },
+    {
+      "at_ms": 140000,
+      "event": "command_queued",
+      "command": "operator-092",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 140010,
+      "event": "command_created",
+      "command": "operator-093"
+    },
+    {
+      "at_ms": 140010,
+      "event": "command_queued",
+      "command": "operator-093",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 140020,
+      "event": "command_created",
+      "command": "operator-094"
+    },
+    {
+      "at_ms": 140020,
+      "event": "command_queued",
+      "command": "operator-094",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 140030,
+      "event": "command_created",
+      "command": "operator-095"
+    },
+    {
+      "at_ms": 140030,
+      "event": "command_queued",
+      "command": "operator-095",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 140160,
+      "event": "command_delivered",
+      "command": "operator-092"
+    },
+    {
+      "at_ms": 140170,
+      "event": "command_delivered",
+      "command": "operator-093"
+    },
+    {
+      "at_ms": 140180,
+      "event": "command_delivered",
+      "command": "operator-094"
+    },
+    {
+      "at_ms": 140200,
+      "event": "command_delivered",
+      "command": "operator-095"
+    },
+    {
+      "at_ms": 146000,
+      "event": "command_created",
+      "command": "operator-096"
+    },
+    {
+      "at_ms": 146000,
+      "event": "command_queued",
+      "command": "operator-096",
+      "bytes_ahead": 28000
+    },
+    {
+      "at_ms": 146010,
+      "event": "command_created",
+      "command": "operator-097"
+    },
+    {
+      "at_ms": 146010,
+      "event": "command_queued",
+      "command": "operator-097",
+      "bytes_ahead": 27200
+    },
+    {
+      "at_ms": 146020,
+      "event": "command_created",
+      "command": "operator-098"
+    },
+    {
+      "at_ms": 146020,
+      "event": "command_queued",
+      "command": "operator-098",
+      "bytes_ahead": 28400
+    },
+    {
+      "at_ms": 146030,
+      "event": "command_created",
+      "command": "operator-099"
+    },
+    {
+      "at_ms": 146030,
+      "event": "command_queued",
+      "command": "operator-099",
+      "bytes_ahead": 27600
+    },
+    {
+      "at_ms": 146170,
+      "event": "command_delivered",
+      "command": "operator-096"
+    },
+    {
+      "at_ms": 146170,
+      "event": "command_delivered",
+      "command": "operator-097"
+    },
+    {
+      "at_ms": 146190,
+      "event": "command_delivered",
+      "command": "operator-098"
+    },
+    {
+      "at_ms": 146200,
+      "event": "command_delivered",
+      "command": "operator-099"
+    },
+    {
+      "at_ms": 152000,
+      "event": "command_created",
+      "command": "operator-100"
+    },
+    {
+      "at_ms": 152000,
+      "event": "command_queued",
+      "command": "operator-100",
+      "bytes_ahead": 28000
+    },
+    {
+      "at_ms": 152010,
+      "event": "command_created",
+      "command": "operator-101"
+    },
+    {
+      "at_ms": 152010,
+      "event": "command_queued",
+      "command": "operator-101",
+      "bytes_ahead": 27200
+    },
+    {
+      "at_ms": 152020,
+      "event": "command_created",
+      "command": "operator-102"
+    },
+    {
+      "at_ms": 152020,
+      "event": "command_queued",
+      "command": "operator-102",
+      "bytes_ahead": 28400
+    },
+    {
+      "at_ms": 152030,
+      "event": "command_created",
+      "command": "operator-103"
+    },
+    {
+      "at_ms": 152030,
+      "event": "command_queued",
+      "command": "operator-103",
+      "bytes_ahead": 27600
+    },
+    {
+      "at_ms": 152160,
+      "event": "command_delivered",
+      "command": "operator-100"
+    },
+    {
+      "at_ms": 152170,
+      "event": "command_delivered",
+      "command": "operator-101"
+    },
+    {
+      "at_ms": 152190,
+      "event": "command_delivered",
+      "command": "operator-102"
+    },
+    {
+      "at_ms": 152190,
+      "event": "command_delivered",
+      "command": "operator-103"
+    },
+    {
+      "at_ms": 158000,
+      "event": "command_created",
+      "command": "operator-104"
+    },
+    {
+      "at_ms": 158000,
+      "event": "command_queued",
+      "command": "operator-104",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 158010,
+      "event": "command_created",
+      "command": "operator-105"
+    },
+    {
+      "at_ms": 158010,
+      "event": "command_queued",
+      "command": "operator-105",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 158020,
+      "event": "command_created",
+      "command": "operator-106"
+    },
+    {
+      "at_ms": 158020,
+      "event": "command_queued",
+      "command": "operator-106",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 158030,
+      "event": "command_created",
+      "command": "operator-107"
+    },
+    {
+      "at_ms": 158030,
+      "event": "command_queued",
+      "command": "operator-107",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 158160,
+      "event": "command_delivered",
+      "command": "operator-104"
+    },
+    {
+      "at_ms": 158180,
+      "event": "command_delivered",
+      "command": "operator-105"
+    },
+    {
+      "at_ms": 158190,
+      "event": "command_delivered",
+      "command": "operator-106"
+    },
+    {
+      "at_ms": 158200,
+      "event": "command_delivered",
+      "command": "operator-107"
+    },
+    {
+      "at_ms": 164000,
+      "event": "command_created",
+      "command": "operator-108"
+    },
+    {
+      "at_ms": 164000,
+      "event": "command_queued",
+      "command": "operator-108",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 164010,
+      "event": "command_created",
+      "command": "operator-109"
+    },
+    {
+      "at_ms": 164010,
+      "event": "command_queued",
+      "command": "operator-109",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 164020,
+      "event": "command_created",
+      "command": "operator-110"
+    },
+    {
+      "at_ms": 164020,
+      "event": "command_queued",
+      "command": "operator-110",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 164030,
+      "event": "command_created",
+      "command": "operator-111"
+    },
+    {
+      "at_ms": 164030,
+      "event": "command_queued",
+      "command": "operator-111",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 164160,
+      "event": "command_delivered",
+      "command": "operator-108"
+    },
+    {
+      "at_ms": 164180,
+      "event": "command_delivered",
+      "command": "operator-109"
+    },
+    {
+      "at_ms": 164180,
+      "event": "command_delivered",
+      "command": "operator-110"
+    },
+    {
+      "at_ms": 164200,
+      "event": "command_delivered",
+      "command": "operator-111"
+    },
+    {
+      "at_ms": 170000,
+      "event": "command_created",
+      "command": "operator-112"
+    },
+    {
+      "at_ms": 170000,
+      "event": "command_queued",
+      "command": "operator-112",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 170010,
+      "event": "command_created",
+      "command": "operator-113"
+    },
+    {
+      "at_ms": 170010,
+      "event": "command_queued",
+      "command": "operator-113",
+      "bytes_ahead": 28200
+    },
+    {
+      "at_ms": 170020,
+      "event": "command_created",
+      "command": "operator-114"
+    },
+    {
+      "at_ms": 170020,
+      "event": "command_queued",
+      "command": "operator-114",
+      "bytes_ahead": 27400
+    },
+    {
+      "at_ms": 170030,
+      "event": "command_created",
+      "command": "operator-115"
+    },
+    {
+      "at_ms": 170030,
+      "event": "command_queued",
+      "command": "operator-115",
+      "bytes_ahead": 28600
+    },
+    {
+      "at_ms": 170160,
+      "event": "command_delivered",
+      "command": "operator-112"
+    },
+    {
+      "at_ms": 170170,
+      "event": "command_delivered",
+      "command": "operator-113"
+    },
+    {
+      "at_ms": 170180,
+      "event": "command_delivered",
+      "command": "operator-114"
+    },
+    {
+      "at_ms": 170200,
+      "event": "command_delivered",
+      "command": "operator-115"
+    },
+    {
+      "at_ms": 176000,
+      "event": "command_created",
+      "command": "operator-116"
+    },
+    {
+      "at_ms": 176000,
+      "event": "command_queued",
+      "command": "operator-116",
+      "bytes_ahead": 28000
+    },
+    {
+      "at_ms": 176010,
+      "event": "command_created",
+      "command": "operator-117"
+    },
+    {
+      "at_ms": 176010,
+      "event": "command_queued",
+      "command": "operator-117",
+      "bytes_ahead": 27200
+    },
+    {
+      "at_ms": 176170,
+      "event": "command_delivered",
+      "command": "operator-116"
+    },
+    {
+      "at_ms": 176170,
+      "event": "command_delivered",
+      "command": "operator-117"
+    },
+    {
+      "at_ms": 180000,
+      "event": "command_created",
+      "command": "check-camera-late"
+    },
+    {
+      "at_ms": 180000,
+      "event": "command_queued",
+      "command": "check-camera-late",
+      "bytes_ahead": 27000
+    },
+    {
+      "at_ms": 180160,
+      "event": "command_delivered",
+      "command": "check-camera-late"
+    },
+    {
+      "at_ms": 240150,
+      "event": "upload_complete",
+      "bytes": 60000000
+    }
+  ],
+  "command_metrics": {
+    "delivered": 120,
+    "expired": 0,
+    "dropped": 0,
+    "pending": 0,
+    "p50_ms": 160,
+    "p90_ms": 170,
+    "p99_ms": 170
+  }
+}

@@ -1,0 +1,22 @@
+case,A 100M/30000/hold,R 10M/8000/hold,S starter
+busy,PASS v=80.06/120 d=3/3 miss=0 p99=170,PASS v=80.06/120 d=3/3 miss=0 p99=80,PASS v=80.06/120 d=3/3 miss=0 p99=770
+healthy,PASS v=80.06/120 d=1/1 miss=0 p99=170,PASS v=80.06/120 d=1/1 miss=0 p99=80,PASS v=80.06/120 d=1/1 miss=0 p99=250
+large,PASS v=240.15/290 d=120/120 miss=0 p99=170,PASS v=240.15/290 d=120/120 miss=0 p99=80,PASS v=240.15/290 d=120/120 miss=0 p99=770
+medium,PASS v=160.06/200 d=2/2 miss=0 p99=160,PASS v=160.06/200 d=2/2 miss=0 p99=80,PASS v=160.06/200 d=2/2 miss=0 p99=760
+outage,PASS v=82.12/125 d=3/4 miss=0 p99=410,PASS v=82.12/125 d=3/4 miss=0 p99=410,PASS v=82.12/125 d=2/4 miss=1 p99=760
+stress-01-fast-link,PASS v=96.06/110 d=2/2 miss=0 p99=90,PASS v=96.06/110 d=2/2 miss=0 p99=60,PASS v=96.06/110 d=2/2 miss=0 p99=330
+stress-02-slow-link,PASS v=160.06/200 d=4/4 miss=0 p99=290,PASS v=160.06/200 d=4/4 miss=0 p99=110,FAIL v=160.06/200 d=0/4 miss=4 p99=-
+stress-03-long-outage,PASS v=95.12/125 d=3/4 miss=0 p99=15110,PASS v=95.12/125 d=3/4 miss=0 p99=15110,FAIL v=95.12/125 d=1/4 miss=2 p99=760
+stress-04-flapping,PASS v=95.7/110 d=25/35 miss=0 p99=1060,PASS v=95.7/110 d=25/35 miss=0 p99=1060,FAIL v=95.7/110 d=15/35 miss=10 p99=770
+stress-05-burst,PASS v=80.12/120 d=80/80 miss=0 p99=190,PASS v=80.12/120 d=80/80 miss=0 p99=110,PASS v=80.12/120 d=80/80 miss=0 p99=800
+stress-06-tight-video,PASS v=242.12/243 d=9/10 miss=0 p99=170,PASS v=242.12/243 d=9/10 miss=0 p99=80,PASS v=242.12/243 d=9/10 miss=0 p99=770
+stress-07-drop-edge,PASS v=80.62/120 d=3/3 miss=0 p99=610,PASS v=80.62/120 d=3/3 miss=0 p99=610,FAIL v=80.61/120 d=0/3 miss=3 p99=-
+stress-08-tight-deadline,FAIL v=80.06/120 d=0/5 miss=5 p99=-,PASS v=80.06/120 d=5/5 miss=0 p99=80,FAIL v=80.06/120 d=0/5 miss=5 p99=-
+stress-09-status-after-outage,PASS v=83.12/125 d=2/2 miss=0 p99=2060,PASS v=83.12/125 d=2/2 miss=0 p99=2060,FAIL v=83.11/125 d=0/2 miss=2 p99=-
+stress-10-small-router,PASS v=80.06/120 d=3/3 miss=0 p99=170,PASS v=80.06/120 d=3/3 miss=0 p99=80,PASS v=80.06/120 d=3/3 miss=0 p99=250
+stress-11-long-delay,PASS v=81.62/120 d=4/4 miss=0 p99=810,PASS v=81.62/120 d=4/4 miss=0 p99=810,FAIL v=81.62/120 d=0/4 miss=4 p99=-
+stress-12-review-like,PASS v=83.12/125 d=5/6 miss=0 p99=260,PASS v=83.12/125 d=5/6 miss=0 p99=260,FAIL v=83.12/125 d=4/6 miss=1 p99=770
+stress-13-outage-at-start,PASS v=83.06/120 d=2/2 miss=0 p99=3060,PASS v=83.06/120 d=2/2 miss=0 p99=3060,FAIL v=83.06/120 d=1/2 miss=1 p99=760
+stress-14-outage-near-end,PASS v=85.12/86 d=2/2 miss=0 p99=4060,PASS v=85.12/86 d=2/2 miss=0 p99=4060,FAIL v=85.11/86 d=1/2 miss=1 p99=120
+stress-15-very-fast-link,PASS v=40.06/50 d=2/2 miss=0 p99=60,FAIL v=-/50 d=2/2 miss=0 p99=60,FAIL v=-/50 d=2/2 miss=0 p99=60
+stress-16-very-slow-link,PASS v=160.06/200 d=3/3 miss=0 p99=530,PASS v=160.06/200 d=3/3 miss=0 p99=170,FAIL v=160.06/200 d=0/3 miss=3 p99=-

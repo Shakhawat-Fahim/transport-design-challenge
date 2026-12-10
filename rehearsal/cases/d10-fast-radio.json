@@ -1,0 +1,31 @@
+{
+  "name": "drill-3-fast-radio",
+  "link_bps": 8000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 70000000,
+  "limit_ms": 90000,
+  "commands": [
+    {
+      "id": "status-a",
+      "at_ms": 5000,
+      "ttl_ms": 500
+    },
+    {
+      "id": "turn-4-tag",
+      "at_ms": 30700,
+      "ttl_ms": 2000
+    },
+    {
+      "id": "status-b",
+      "at_ms": 60000,
+      "ttl_ms": 500
+    }
+  ],
+  "outages": [
+    [
+      30000,
+      31500
+    ]
+  ]
+}

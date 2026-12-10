@@ -1,0 +1,81 @@
+{
+  "name": "drill-2-slow-radio",
+  "link_bps": 1000000,
+  "one_way_ms": 80,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 15000000,
+  "limit_ms": 130000,
+  "commands": [
+    {
+      "id": "op-005",
+      "at_ms": 5000,
+      "ttl_ms": 300
+    },
+    {
+      "id": "op-015",
+      "at_ms": 15000,
+      "ttl_ms": 300
+    },
+    {
+      "id": "op-025",
+      "at_ms": 25000,
+      "ttl_ms": 300
+    },
+    {
+      "id": "op-035",
+      "at_ms": 35000,
+      "ttl_ms": 300
+    },
+    {
+      "id": "op-045",
+      "at_ms": 45000,
+      "ttl_ms": 300
+    },
+    {
+      "id": "op-055",
+      "at_ms": 55000,
+      "ttl_ms": 300
+    },
+    {
+      "id": "op-065",
+      "at_ms": 65000,
+      "ttl_ms": 300
+    },
+    {
+      "id": "op-075",
+      "at_ms": 75000,
+      "ttl_ms": 300
+    },
+    {
+      "id": "op-085",
+      "at_ms": 85000,
+      "ttl_ms": 300
+    },
+    {
+      "id": "op-095",
+      "at_ms": 95000,
+      "ttl_ms": 300
+    },
+    {
+      "id": "op-105",
+      "at_ms": 105000,
+      "ttl_ms": 300
+    },
+    {
+      "id": "op-115",
+      "at_ms": 115000,
+      "ttl_ms": 300
+    },
+    {
+      "id": "turn-4-tag",
+      "at_ms": 61000,
+      "ttl_ms": 1500
+    }
+  ],
+  "outages": [
+    [
+      60000,
+      62000
+    ]
+  ]
+}

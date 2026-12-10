@@ -1,0 +1,18 @@
+Case: busy [PASS]
+
+Video [PASS]
+  Target: 20 MB by 120 s
+  Completed in 80.060 s (limit 120 s)
+  Peak shared queue: 180,400 / 262,144 B [PASS]
+
+Crew updates [PASS]
+  Target: 3 updates must arrive in under 850 ms each
+  Delivered: 3/3
+  Expired: 0  |  Dropped: 0  |  Pending: 0
+  Delivered latency: p50 760 ms  |  p90 770 ms  |  p99 770 ms
+
+Trace: log-debris
+
+    2.200 s  U002 log-debris: created (deadline 3.050 s)
+    2.200 s  U002 log-debris: P002 queued (200 B, 177,200 B ahead)
+    2.960 s  U002 log-debris: P002 delivered to garage (760 ms since creation)

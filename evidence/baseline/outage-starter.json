@@ -1,0 +1,119 @@
+{
+  "scenario": "outage",
+  "policy": {
+    "bulk_rate_bps": 10000000,
+    "bulk_queue_bytes": 180000,
+    "control_first": true,
+    "on_disconnect": "drop"
+  },
+  "limit_ms": 125000,
+  "upload_bytes": 20000000,
+  "upload_received_bytes": 20000000,
+  "upload_complete_ms": 82120,
+  "upload_admitted_bytes": 20193000,
+  "peak_queue_bytes": 180200,
+  "commands": {
+    "before": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 1460,
+      "latency_ms": 760
+    },
+    "camera-status": {
+      "status": "dropped",
+      "attempts": 0,
+      "resolved_ms": 2500,
+      "latency_ms": null
+    },
+    "turn-4-replay-tag": {
+      "status": "dropped",
+      "attempts": 0,
+      "resolved_ms": 3650,
+      "latency_ms": null
+    },
+    "after": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 5260,
+      "latency_ms": 760
+    }
+  },
+  "events": [
+    {
+      "at_ms": 700,
+      "event": "command_created",
+      "command": "before"
+    },
+    {
+      "at_ms": 700,
+      "event": "command_queued",
+      "command": "before",
+      "bytes_ahead": 177000
+    },
+    {
+      "at_ms": 1460,
+      "event": "command_delivered",
+      "command": "before"
+    },
+    {
+      "at_ms": 2000,
+      "event": "link_down",
+      "checkpoint_bytes": 484000
+    },
+    {
+      "at_ms": 2500,
+      "event": "command_created",
+      "command": "camera-status"
+    },
+    {
+      "at_ms": 2500,
+      "event": "command_dropped",
+      "command": "camera-status"
+    },
+    {
+      "at_ms": 3650,
+      "event": "command_created",
+      "command": "turn-4-replay-tag"
+    },
+    {
+      "at_ms": 3650,
+      "event": "command_dropped",
+      "command": "turn-4-replay-tag"
+    },
+    {
+      "at_ms": 4000,
+      "event": "link_up",
+      "checkpoint_bytes": 484000
+    },
+    {
+      "at_ms": 4500,
+      "event": "command_created",
+      "command": "after"
+    },
+    {
+      "at_ms": 4500,
+      "event": "command_queued",
+      "command": "after",
+      "bytes_ahead": 177000
+    },
+    {
+      "at_ms": 5260,
+      "event": "command_delivered",
+      "command": "after"
+    },
+    {
+      "at_ms": 82120,
+      "event": "upload_complete",
+      "bytes": 20000000
+    }
+  ],
+  "command_metrics": {
+    "delivered": 2,
+    "expired": 0,
+    "dropped": 2,
+    "pending": 0,
+    "p50_ms": 760,
+    "p90_ms": 760,
+    "p99_ms": 760
+  }
+}

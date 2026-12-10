@@ -1,0 +1,36 @@
+{
+  "name": "rc-go",
+  "link_bps": 2000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 25000000,
+  "limit_ms": 140000,
+  "commands": [
+    {
+      "id": "lap",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "tag",
+      "at_ms": 30500,
+      "ttl_ms": 3000
+    },
+    {
+      "id": "status",
+      "at_ms": 31000,
+      "ttl_ms": 600
+    },
+    {
+      "id": "after",
+      "at_ms": 33000,
+      "ttl_ms": 850
+    }
+  ],
+  "outages": [
+    [
+      30000,
+      32000
+    ]
+  ]
+}

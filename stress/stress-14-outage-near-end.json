@@ -1,0 +1,26 @@
+{
+  "name": "stress-14-outage-near-end",
+  "link_bps": 2000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 20000000,
+  "limit_ms": 86000,
+  "commands": [
+    {
+      "id": "late-tag",
+      "at_ms": 80000,
+      "ttl_ms": 6000
+    },
+    {
+      "id": "final",
+      "at_ms": 85000,
+      "ttl_ms": 850
+    }
+  ],
+  "outages": [
+    [
+      79000,
+      84000
+    ]
+  ]
+}

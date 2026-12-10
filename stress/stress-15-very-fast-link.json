@@ -1,0 +1,21 @@
+{
+  "name": "stress-15-very-fast-link",
+  "link_bps": 20000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 100000000,
+  "limit_ms": 50000,
+  "commands": [
+    {
+      "id": "a",
+      "at_ms": 1500,
+      "ttl_ms": 850
+    },
+    {
+      "id": "b",
+      "at_ms": 20000,
+      "ttl_ms": 850
+    }
+  ],
+  "outages": []
+}
