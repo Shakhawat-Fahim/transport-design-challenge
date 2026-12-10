@@ -1,0 +1,411 @@
+{
+  "name": "stress-05-burst",
+  "link_bps": 2000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 20000000,
+  "limit_ms": 120000,
+  "commands": [
+    {
+      "id": "burst-a00",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a01",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a02",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a03",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a04",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a05",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a06",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a07",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a08",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a09",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a10",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a11",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a12",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a13",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a14",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a15",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a16",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a17",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a18",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a19",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a20",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a21",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a22",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a23",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a24",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a25",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a26",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a27",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a28",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a29",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a30",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a31",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a32",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a33",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a34",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a35",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a36",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a37",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a38",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-a39",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b00",
+      "at_ms": 30000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b01",
+      "at_ms": 30010,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b02",
+      "at_ms": 30020,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b03",
+      "at_ms": 30030,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b04",
+      "at_ms": 30040,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b05",
+      "at_ms": 30050,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b06",
+      "at_ms": 30060,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b07",
+      "at_ms": 30070,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b08",
+      "at_ms": 30080,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b09",
+      "at_ms": 30090,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b10",
+      "at_ms": 30100,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b11",
+      "at_ms": 30110,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b12",
+      "at_ms": 30120,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b13",
+      "at_ms": 30130,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b14",
+      "at_ms": 30140,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b15",
+      "at_ms": 30150,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b16",
+      "at_ms": 30160,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b17",
+      "at_ms": 30170,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b18",
+      "at_ms": 30180,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b19",
+      "at_ms": 30190,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b20",
+      "at_ms": 30200,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b21",
+      "at_ms": 30210,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b22",
+      "at_ms": 30220,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b23",
+      "at_ms": 30230,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b24",
+      "at_ms": 30240,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b25",
+      "at_ms": 30250,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b26",
+      "at_ms": 30260,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b27",
+      "at_ms": 30270,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b28",
+      "at_ms": 30280,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b29",
+      "at_ms": 30290,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b30",
+      "at_ms": 30300,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b31",
+      "at_ms": 30310,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b32",
+      "at_ms": 30320,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b33",
+      "at_ms": 30330,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b34",
+      "at_ms": 30340,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b35",
+      "at_ms": 30350,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b36",
+      "at_ms": 30360,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b37",
+      "at_ms": 30370,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b38",
+      "at_ms": 30380,
+      "ttl_ms": 850
+    },
+    {
+      "id": "burst-b39",
+      "at_ms": 30390,
+      "ttl_ms": 850
+    }
+  ],
+  "outages": []
+}

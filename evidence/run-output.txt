@@ -1,0 +1,272 @@
+# Evidence run 2026-12-10T14:51:51Z
+# Python 3.13.18
+# sha256 of inputs:
+#   f75f14cd2dddb3804d6bcfb658cde9478e567a833a2ad0982f3c4333d8e2fb08  policy.json
+#   f6bbdbf64ef786482793f6d0186ce4ea9042832963fe55746560b87dcbfe55c8  alternative.json
+#   c92a7531997d4b7a05e3c635bb9dcfd19731f9d219be95097a19ea39971ecb1d  analysis/starter-policy.json
+#   69df5f20e2792235c49fcc1f1605334f01a8917e55fd2ca9e9556ee1b3021d85  netlab/__init__.py
+#   f0d32eff4bd259584a86ff862f375bf8fd78b06b6bd41a75bc7791b4978b3047  netlab/__main__.py
+#   40a84b9896d47488caeae6f4b7952edc6094c3408dddbf2f6954d348deaf5934  netlab/checks.py
+#   552c4f60fe460eedbd285eacbe0ab5c05a26599d728b2144eee0da95fd3954c8  netlab/metrics.py
+#   64499aeaa93ba9aebc0927df5d35bca63a69eebd318727dde68221d5ad8e40c3  netlab/model.py
+#   2ab2b0b8ad8b588508c1233fa9aaf1e3db8fdd9148722768e911b94ca9da9352  netlab/scenarios.py
+#   591d27f2d4271621ff6d456993ba73798eb58fadc30cac85f2eab80e6e79ecc3  netlab/timeline.py
+
+$ python3 -m netlab --case healthy --policy policy.json --out evidence/healthy-policy.json
+Case: healthy [PASS]
+
+Video [PASS]
+  Target: 20 MB by 120 s
+  Completed in 80.060 s (limit 120 s)
+  Peak shared queue: 6,200 / 262,144 B [PASS]
+
+Crew updates [PASS]
+  Target: 1 update must arrive in under 1,200 ms
+  Delivered: 1/1
+  Expired: 0  |  Dropped: 0  |  Pending: 0
+  Delivered latency: p50 70 ms  |  p90 70 ms  |  p99 70 ms
+
+Saved evidence to evidence/healthy-policy.json
+# exit status: 0
+
+$ python3 -m netlab --case busy --policy policy.json --out evidence/busy-policy.json
+Case: busy [PASS]
+
+Video [PASS]
+  Target: 20 MB by 120 s
+  Completed in 80.060 s (limit 120 s)
+  Peak shared queue: 6,200 / 262,144 B [PASS]
+
+Crew updates [PASS]
+  Target: 3 updates must arrive in under 850 ms each
+  Delivered: 3/3
+  Expired: 0  |  Dropped: 0  |  Pending: 0
+  Delivered latency: p50 70 ms  |  p90 70 ms  |  p99 70 ms
+
+Saved evidence to evidence/busy-policy.json
+# exit status: 0
+
+$ python3 -m netlab --case outage --policy policy.json --out evidence/outage-policy.json
+Case: outage [PASS]
+
+Video [PASS]
+  Target: 20 MB by 125 s
+  Completed in 82.120 s (limit 125 s)
+  Peak shared queue: 6,200 / 262,144 B [PASS]
+
+Crew updates [PASS]
+  Target: 2 updates must arrive in under 1,200 ms each
+  2 additional updates follow the outage rules
+  Delivered: 3/4
+  Expired: 1  |  Dropped: 0  |  Pending: 0
+  Delivered latency: p50 70 ms  |  p90 410 ms  |  p99 410 ms
+
+Saved evidence to evidence/outage-policy.json
+# exit status: 0
+
+$ python3 -m netlab --case medium --policy policy.json --out evidence/medium-policy.json
+Case: medium [PASS]
+
+Video [PASS]
+  Target: 40 MB by 200 s
+  Completed in 160.060 s (limit 200 s)
+  Peak shared queue: 6,200 / 262,144 B [PASS]
+
+Crew updates [PASS]
+  Target: 2 updates must arrive in under 850 ms each
+  Delivered: 2/2
+  Expired: 0  |  Dropped: 0  |  Pending: 0
+  Delivered latency: p50 70 ms  |  p90 70 ms  |  p99 70 ms
+
+Saved evidence to evidence/medium-policy.json
+# exit status: 0
+
+$ python3 -m netlab --case large --policy policy.json --out evidence/large-policy.json
+Case: large [PASS]
+
+Video [PASS]
+  Target: 60 MB by 290 s
+  Completed in 240.150 s (limit 290 s)
+  Peak shared queue: 6,400 / 262,144 B [PASS]
+
+Crew updates [PASS]
+  Target: 120 updates must arrive in under 850 ms each
+  Delivered: 120/120
+  Expired: 0  |  Dropped: 0  |  Pending: 0
+  Delivered latency: p50 70 ms  |  p90 70 ms  |  p99 70 ms
+
+Saved evidence to evidence/large-policy.json
+# exit status: 0
+
+$ python3 -m netlab --case healthy --policy alternative.json --out evidence/healthy-alternative.json
+Case: healthy [PASS]
+
+Video [PASS]
+  Target: 20 MB by 120 s
+  Completed in 80.060 s (limit 120 s)
+  Peak shared queue: 30,200 / 262,144 B [PASS]
+
+Crew updates [PASS]
+  Target: 1 update must arrive in under 1,200 ms
+  Delivered: 1/1
+  Expired: 0  |  Dropped: 0  |  Pending: 0
+  Delivered latency: p50 170 ms  |  p90 170 ms  |  p99 170 ms
+
+Saved evidence to evidence/healthy-alternative.json
+# exit status: 0
+
+$ python3 -m netlab --case busy --policy alternative.json --out evidence/busy-alternative.json
+Case: busy [PASS]
+
+Video [PASS]
+  Target: 20 MB by 120 s
+  Completed in 80.060 s (limit 120 s)
+  Peak shared queue: 30,200 / 262,144 B [PASS]
+
+Crew updates [PASS]
+  Target: 3 updates must arrive in under 850 ms each
+  Delivered: 3/3
+  Expired: 0  |  Dropped: 0  |  Pending: 0
+  Delivered latency: p50 160 ms  |  p90 170 ms  |  p99 170 ms
+
+Saved evidence to evidence/busy-alternative.json
+# exit status: 0
+
+$ python3 -m netlab --case outage --policy alternative.json --out evidence/outage-alternative.json
+Case: outage [PASS]
+
+Video [PASS]
+  Target: 20 MB by 125 s
+  Completed in 82.120 s (limit 125 s)
+  Peak shared queue: 30,200 / 262,144 B [PASS]
+
+Crew updates [PASS]
+  Target: 2 updates must arrive in under 1,200 ms each
+  2 additional updates follow the outage rules
+  Delivered: 3/4
+  Expired: 1  |  Dropped: 0  |  Pending: 0
+  Delivered latency: p50 160 ms  |  p90 410 ms  |  p99 410 ms
+
+Saved evidence to evidence/outage-alternative.json
+# exit status: 0
+
+$ python3 -m netlab --case medium --policy alternative.json --out evidence/medium-alternative.json
+Case: medium [PASS]
+
+Video [PASS]
+  Target: 40 MB by 200 s
+  Completed in 160.060 s (limit 200 s)
+  Peak shared queue: 30,200 / 262,144 B [PASS]
+
+Crew updates [PASS]
+  Target: 2 updates must arrive in under 850 ms each
+  Delivered: 2/2
+  Expired: 0  |  Dropped: 0  |  Pending: 0
+  Delivered latency: p50 160 ms  |  p90 160 ms  |  p99 160 ms
+
+Saved evidence to evidence/medium-alternative.json
+# exit status: 0
+
+$ python3 -m netlab --case large --policy alternative.json --out evidence/large-alternative.json
+Case: large [PASS]
+
+Video [PASS]
+  Target: 60 MB by 290 s
+  Completed in 240.150 s (limit 290 s)
+  Peak shared queue: 30,800 / 262,144 B [PASS]
+
+Crew updates [PASS]
+  Target: 120 updates must arrive in under 850 ms each
+  Delivered: 120/120
+  Expired: 0  |  Dropped: 0  |  Pending: 0
+  Delivered latency: p50 160 ms  |  p90 170 ms  |  p99 170 ms
+
+Saved evidence to evidence/large-alternative.json
+# exit status: 0
+
+$ python3 -m netlab --case healthy --policy analysis/starter-policy.json --out evidence/baseline/healthy-starter.json
+Case: healthy [PASS]
+
+Video [PASS]
+  Target: 20 MB by 120 s
+  Completed in 80.060 s (limit 120 s)
+  Peak shared queue: 180,200 / 262,144 B [PASS]
+
+Crew updates [PASS]
+  Target: 1 update must arrive in under 1,200 ms
+  Delivered: 1/1
+  Expired: 0  |  Dropped: 0  |  Pending: 0
+  Delivered latency: p50 250 ms  |  p90 250 ms  |  p99 250 ms
+
+Saved evidence to evidence/baseline/healthy-starter.json
+# exit status: 0
+
+$ python3 -m netlab --case busy --policy analysis/starter-policy.json --out evidence/baseline/busy-starter.json
+Case: busy [PASS]
+
+Video [PASS]
+  Target: 20 MB by 120 s
+  Completed in 80.060 s (limit 120 s)
+  Peak shared queue: 180,400 / 262,144 B [PASS]
+
+Crew updates [PASS]
+  Target: 3 updates must arrive in under 850 ms each
+  Delivered: 3/3
+  Expired: 0  |  Dropped: 0  |  Pending: 0
+  Delivered latency: p50 760 ms  |  p90 770 ms  |  p99 770 ms
+
+Saved evidence to evidence/baseline/busy-starter.json
+# exit status: 0
+
+$ python3 -m netlab --case outage --policy analysis/starter-policy.json --out evidence/baseline/outage-starter.json
+Case: outage [PASS]
+
+Video [PASS]
+  Target: 20 MB by 125 s
+  Completed in 82.120 s (limit 125 s)
+  Peak shared queue: 180,200 / 262,144 B [PASS]
+
+Crew updates [PASS]
+  Target: 2 updates must arrive in under 1,200 ms each
+  2 additional updates follow the outage rules
+  Delivered: 2/4
+  Expired: 0  |  Dropped: 2  |  Pending: 0
+  Delivered latency: p50 760 ms  |  p90 760 ms  |  p99 760 ms
+
+Saved evidence to evidence/baseline/outage-starter.json
+# exit status: 0
+
+$ python3 -m netlab --case medium --policy analysis/starter-policy.json --out evidence/baseline/medium-starter.json
+Case: medium [PASS]
+
+Video [PASS]
+  Target: 40 MB by 200 s
+  Completed in 160.060 s (limit 200 s)
+  Peak shared queue: 180,200 / 262,144 B [PASS]
+
+Crew updates [PASS]
+  Target: 2 updates must arrive in under 850 ms each
+  Delivered: 2/2
+  Expired: 0  |  Dropped: 0  |  Pending: 0
+  Delivered latency: p50 760 ms  |  p90 760 ms  |  p99 760 ms
+
+Saved evidence to evidence/baseline/medium-starter.json
+# exit status: 0
+
+$ python3 -m netlab --case large --policy analysis/starter-policy.json --out evidence/baseline/large-starter.json
+Case: large [PASS]
+
+Video [PASS]
+  Target: 60 MB by 290 s
+  Completed in 240.150 s (limit 290 s)
+  Peak shared queue: 181,000 / 262,144 B [PASS]
+
+Crew updates [PASS]
+  Target: 120 updates must arrive in under 850 ms each
+  Delivered: 120/120
+  Expired: 0  |  Dropped: 0  |  Pending: 0
+  Delivered latency: p50 760 ms  |  p90 770 ms  |  p99 770 ms
+
+Saved evidence to evidence/baseline/large-starter.json
+# exit status: 0
+

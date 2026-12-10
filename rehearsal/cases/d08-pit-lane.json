@@ -1,0 +1,50 @@
+{
+  "name": "drill-1-pit-lane",
+  "link_bps": 2000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 30000000,
+  "limit_ms": 140000,
+  "commands": [
+    {
+      "id": "lap-marker",
+      "at_ms": 10000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "brake-temp",
+      "at_ms": 39950,
+      "ttl_ms": 1000
+    },
+    {
+      "id": "turn-4-tag",
+      "at_ms": 41000,
+      "ttl_ms": 2500
+    },
+    {
+      "id": "camera-status",
+      "at_ms": 41500,
+      "ttl_ms": 800
+    },
+    {
+      "id": "pit-call",
+      "at_ms": 90200,
+      "ttl_ms": 600
+    },
+    {
+      "id": "final-check",
+      "at_ms": 125000,
+      "ttl_ms": 850
+    }
+  ],
+  "outages": [
+    [
+      40000,
+      43000
+    ],
+    [
+      90000,
+      90500
+    ]
+  ]
+}

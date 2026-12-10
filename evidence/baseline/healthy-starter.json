@@ -1,0 +1,55 @@
+{
+  "scenario": "healthy",
+  "policy": {
+    "bulk_rate_bps": 10000000,
+    "bulk_queue_bytes": 180000,
+    "control_first": true,
+    "on_disconnect": "drop"
+  },
+  "limit_ms": 120000,
+  "upload_bytes": 20000000,
+  "upload_received_bytes": 20000000,
+  "upload_complete_ms": 80060,
+  "upload_admitted_bytes": 20000000,
+  "peak_queue_bytes": 180200,
+  "commands": {
+    "status": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 300,
+      "latency_ms": 250
+    }
+  },
+  "events": [
+    {
+      "at_ms": 50,
+      "event": "command_created",
+      "command": "status"
+    },
+    {
+      "at_ms": 50,
+      "event": "command_queued",
+      "command": "status",
+      "bytes_ahead": 50000
+    },
+    {
+      "at_ms": 300,
+      "event": "command_delivered",
+      "command": "status"
+    },
+    {
+      "at_ms": 80060,
+      "event": "upload_complete",
+      "bytes": 20000000
+    }
+  ],
+  "command_metrics": {
+    "delivered": 1,
+    "expired": 0,
+    "dropped": 0,
+    "pending": 0,
+    "p50_ms": 250,
+    "p90_ms": 250,
+    "p99_ms": 250
+  }
+}

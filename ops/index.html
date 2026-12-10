@@ -1,0 +1,1016 @@
+<!doctype html>
+<!--
+  Race Link Ops — Policy Checker (the ops page) — reads saved netlab results (python3 -m netlab ... --out FILE.json).
+
+  Version history
+  - v1.0 (2026-12-09): first version. Verdict (GO / CHECK / ACTION) + next actions,
+    3 key measures, update timeline, update table, side-by-side compare, public-case
+    check, optional case file for unknown (review) cases, load by file / drop /
+    served folders / ?load= URL.
+  - v1.1 (2026-12-09): timeline drawn at the card's real width (readable with 3 cards,
+    redraws on resize); compare headline lists every real difference (p50, p99, worst
+    margin, clip time); case file loaded after a result re-judges it; empty favicon;
+    fixed seconds formatting for whole numbers; incomplete clip bar shows the share
+    received, in the critical colour.
+  - v1.2 (2026-12-09): more than 3 lost updates of one kind are reported as one grouped
+    action line (found in the live-review drill: 12 repeated lines).
+  - v1.3 (2026-12-09), fixes from an external review: "could have been saved" counts the
+    update's own sending time (slow links); p99 tile renamed and max shown separately;
+    the cause of a miss is read from the evidence (video ahead vs a burst of updates);
+    a case file is used only if its update times and outages match the result.
+  - v1.4 (2026-12-09): shows predictions saved by analysis/predict.py --out (or ops/run_case.py):
+    a prediction card before the run, and "predicted vs measured" inside each result card
+    after it; updates no policy could deliver now suggest asking the crew for a fresh one.
+  - v1.5 (2026-12-09): "borderline" predictions (predict.py v1.5: deadline inside the delay
+    range) are shown as such and are not counted as a missed prediction, whatever happens;
+    an update no policy could deliver now says why: link down, or a deadline shorter than
+    the fastest possible trip (it said "link down" even when the link was up).
+  - v1.6 (2026-12-10): new tie-break when verdicts are equal. After verdict and lost updates,
+    the policy whose weakest point has the most headroom wins (headroom = spare as % of the
+    limit: clip vs its time limit, worst delivered update vs its deadline; under 1 point is a
+    tie), then the other headroom, then p50 and p99 delay. Before, p99 came first, so a 10 ms
+    p99 difference could beat 13 points of clip headroom (d01-fast-link picked the starter).
+    The headline now says what decided.
+  - v1.7 (2026-12-10): the recommendation box stands out (border and badge in the preferred
+    run's verdict colour, "decided by" line) and has a small headroom chart: for each run, the
+    clip headroom and the worst-update headroom on one 0-100 % scale, with the CHECK limits
+    (5 % clip, 15 % update) as dashed lines and the deciding measure marked.
+    The Details row "Course public check" is now "Public check".
+  - v1.8 (2026-12-10): the recommended policy's name is the highlighted part of the box title
+    ("On “outage”, prefer the [Recommended policy] GO"), not the "PREFERRED" badge.
+  - v1.15 (2026-12-10): the recommended policy is now bulk_queue_bytes 6,000 (was 8,000), so the
+    "Case settings" panel compares the link with a 4.8 Mb/s video cap (was 6.4 Mb/s).
+  - v1.14 (2026-12-10): new title "Race Link Ops — Policy Checker" (was "Race ops — Turn 4 replay
+    upload") and a subtitle that says what the page decides.
+  - v1.13 (2026-12-10): a "Case settings" panel for the selected case replaces the "Case files
+    loaded" note: what the case tests (public and stress cases), link speed, one-way delay,
+    shared queue, clip and limit, the clip time at full link speed, outages and updates; and
+    whether the link is faster than the recommended policy's video cap (6.4 Mb/s then; 4.8 Mb/s from v1.15).
+  - v1.12 (2026-12-10): update counts are out of ALL updates, as the simulator prints them
+    (outage: 3/4, not 3/3 "sendable"); the ones no policy could send are named beside it.
+  - v1.11 (2026-12-10): the recommendation box has one combined chart: rows = runs, columns =
+    clip headroom, worst-update headroom, update delay p50 and p99 (the four ranking measures,
+    each on its own scale); the deciding column is shaded and tagged "decided here".
+  - v1.10 (2026-12-10): the page opens in the Light theme (was Auto, which follows the
+    computer's dark mode). Dark and Auto are still in the Theme menu; ?theme=dark still works.
+  - v1.9 (2026-12-10): "could not reach the garage under any policy" lines are folded by
+    default under one closed line per card ("N update(s) could not be sent by any policy (not counted)").
+
+  Launch: see ops/README.md. No build step, no external libraries.
+-->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Race Link Ops — Policy Checker</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10); --wash: #f1f1f1;
+    --good: #0aac23; --warn: #fbb315; --crit: #dc3c3d; --good-text: #006c10;
+    --on-good: #ffffff; --on-warn: #0b0b0b; --on-crit: #ffffff;
+    --down: rgba(102,102,102,0.16); --series: #257de0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c;
+      --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --wash: #242424;
+      --good-text: #53c556; --on-good: #ffffff; --on-warn: #0b0b0b; --on-crit: #ffffff;
+      --down: rgba(156,156,156,0.20); --series: #338ced;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --wash: #242424;
+    --good-text: #53c556; --on-good: #ffffff; --on-warn: #0b0b0b; --on-crit: #ffffff;
+    --down: rgba(156,156,156,0.20); --series: #338ced;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header, main, footer { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 18px; }
+  h1 { font-size: 20px; margin: 0; }
+  .sub { color: var(--ink2); margin: 2px 0 12px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  button, select, .filebtn { font: inherit; color: var(--ink); background: var(--surface);
+         border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  button:hover, .filebtn:hover { background: var(--wash); }
+  .filebtn input { display: none; }
+  .spacer { flex: 1; }
+  label.inline { color: var(--ink2); display: inline-flex; gap: 6px; align-items: center; }
+  #msgs:empty { display: none; }
+  #msgs { margin: 6px 0 10px; padding: 8px 12px; border-radius: 6px; background: var(--wash); color: var(--ink2); }
+  #msgs div + div { margin-top: 2px; }
+  #caseinfo:empty { display: none; }
+  #caseinfo { margin: 6px 0 10px; padding: 10px 14px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); }
+  #caseinfo .ct { font-size: 14px; margin: 0 0 2px; }
+  #caseinfo .cn { font-size: 13px; color: var(--ink2); margin: 0 0 8px; }
+  #caseinfo .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 14px; }
+  #caseinfo .kv div { font-size: 12px; color: var(--ink2); }
+  #caseinfo .kv b { display: block; font-size: 14px; color: var(--ink); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px;
+          border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+  .chip input { margin: 0; }
+  .chip .file { color: var(--ink2); font-size: 12px; }
+  .empty { border: 2px dashed var(--axis); border-radius: 10px; padding: 36px 20px; text-align: center; color: var(--ink2); }
+  .empty strong { color: var(--ink); }
+  .headline { background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+              padding: 12px 16px; margin-bottom: 14px; }
+  .headline h2 { font-size: 15px; margin: 0 0 4px; }
+  .headline ul { margin: 4px 0 0; padding-left: 18px; }
+  .headline.rec { border: 2px solid var(--axis); border-left-width: 6px; padding: 14px 18px; }
+  .headline.rec.v-GO { border-color: var(--good); background: var(--surface); }
+  .headline.rec.v-CHECK { border-color: var(--warn); background: var(--surface); }
+  .headline.rec.v-ACTION { border-color: var(--crit); background: var(--surface); }
+  .headline .rectitle { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 6px; }
+  .headline .rectitle h2 { font-size: 18px; margin: 0; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .headline .pick { background: var(--ink); color: var(--surface); padding: 4px 12px; border-radius: 8px; font-size: 20px; font-weight: 700; }
+  .headline .badge { font-weight: 700; letter-spacing: .02em; padding: 3px 9px; border-radius: 6px; white-space: nowrap; font-size: 12px; }
+  .headline .decided { font-size: 14px; margin: 0 0 10px; }
+  .card details.notes { margin: -4px 0 10px; font-size: 13px; color: var(--ink2); }
+  .card details.notes summary { cursor: pointer; }
+  .card details.notes ul.actions { color: var(--ink); margin-top: 6px; }
+  .headline details { margin-top: 8px; font-size: 13px; color: var(--ink2); }
+  .headline details summary { cursor: pointer; color: var(--ink); }
+  .hc-wrap { overflow-x: auto; }
+  .hr-comb { display: grid; grid-template-columns: minmax(150px, max-content) repeat(4, minmax(150px, 1fr)); column-gap: 18px; row-gap: 0; align-items: stretch; min-width: 820px; font-size: 13px; }
+  .hr-comb .hc-h { padding: 2px 6px 6px; }
+  .hr-comb .hc-h .t { font-weight: 700; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .hr-comb .hc-h .sub { font-size: 11px; color: var(--ink2); margin-top: 2px; }
+  .hr-comb .tag { font-size: 11px; font-weight: 700; padding: 0 7px; border-radius: 999px; border: 1px solid var(--ink); }
+  .hr-comb .dcol { background: var(--wash); }
+  .hr-comb .lab { display: flex; align-items: center; height: 32px; white-space: nowrap; }
+  .hr-comb .lab.first { font-weight: 700; }
+  .hr-comb .vd { font-size: 11px; font-weight: 400; color: var(--ink2); margin-left: 6px; }
+  .hr-comb .hc-c { display: grid; grid-template-columns: 1fr 56px; align-items: center; gap: 6px; height: 32px; padding: 0 6px; }
+  .hr-comb .val { text-align: right; font-variant-numeric: tabular-nums; }
+  .hr-comb .na { grid-column: 1 / -1; font-size: 12px; color: var(--ink2); }
+  .hr-track { position: relative; height: 32px; border-left: 1px solid var(--axis); }
+  .hr-track .b { position: absolute; left: 0; top: 11px; height: 10px; background: var(--series); border-radius: 0 4px 4px 0; }
+  .hr-track .lim { position: absolute; top: 2px; bottom: 2px; border-left: 1.5px dashed var(--ink2); }
+  .hr-comb .hc-ax { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink2); border-top: 1px solid var(--axis); margin: 0 68px 0 6px; padding: 2px 0 4px; }
+  .hr-comb .hc-ax.dcol { margin: 0; padding: 2px 68px 4px 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+  .card h3 { margin: 0; font-size: 15px; }
+  .card .meta { color: var(--ink2); font-size: 12px; margin-bottom: 10px; overflow-wrap: anywhere; }
+  .verdict { display: flex; gap: 10px; align-items: center; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+  .verdict .badge { font-weight: 700; letter-spacing: .02em; padding: 3px 9px; border-radius: 6px; white-space: nowrap; }
+  .verdict .line { font-weight: 600; }
+  .v-GO { background: color-mix(in srgb, var(--good) 12%, transparent); }
+  .v-GO .badge { background: var(--good); color: var(--on-good); }
+  .v-CHECK { background: color-mix(in srgb, var(--warn) 16%, transparent); }
+  .v-CHECK .badge { background: var(--warn); color: var(--on-warn); }
+  .v-ACTION { background: color-mix(in srgb, var(--crit) 12%, transparent); }
+  .v-ACTION .badge { background: var(--crit); color: var(--on-crit); }
+  .v-PRED { background: var(--wash); }
+  .v-PRED .badge { background: var(--ink2); color: var(--surface); }
+  td.diff { color: var(--ink2); }
+  ul.actions { list-style: none; margin: 0 0 12px; padding: 0; }
+  ul.actions li { display: grid; grid-template-columns: 22px 1fr; gap: 4px; padding: 3px 0; }
+  .ico { font-weight: 700; text-align: center; border-radius: 4px; width: 18px; height: 18px; line-height: 18px; font-size: 12px; margin-top: 1px; }
+  .ico.crit { background: var(--crit); color: var(--on-crit); }
+  .ico.warn { background: var(--warn); color: var(--on-warn); }
+  .ico.good { background: var(--good); color: var(--on-good); }
+  .ico.info { border: 1px solid var(--axis); color: var(--ink2); width: 18px; height: 18px; line-height: 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .tile { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+  .tile .k { color: var(--ink2); font-size: 12px; }
+  .tile .v { font-size: 22px; font-weight: 650; line-height: 1.2; }
+  .tile .s { color: var(--ink2); font-size: 12px; }
+  .bar { height: 6px; border-radius: 3px; background: var(--grid); margin-top: 6px; position: relative; overflow: hidden; }
+  .bar > span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--series); }
+  .section-title { font-size: 12px; color: var(--ink2); margin: 4px 0 2px; }
+  svg.tl { display: block; width: 100%; height: auto; overflow: visible; }
+  svg.tl text { fill: var(--ink2); font: 11px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  svg.tl .hit { fill: transparent; cursor: default; }
+  svg.tl .hit:hover, svg.tl .hit:focus { fill: var(--wash); outline: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; color: var(--ink2); font-size: 12px; margin: 2px 0 10px; }
+  .legend span { display: inline-flex; gap: 5px; align-items: center; }
+  details { margin-top: 6px; }
+  summary { cursor: pointer; color: var(--ink2); }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 3px 6px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  th:first-child, td:first-child, td.l, th.l { text-align: left; }
+  th { color: var(--ink2); font-weight: 600; }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: 12px; }
+  .kv dt { color: var(--ink2); } .kv dd { margin: 0; }
+  #tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface); color: var(--ink);
+         border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 12px;
+         box-shadow: 0 4px 14px rgba(0,0,0,.15); display: none; max-width: 300px; }
+  #tip b { font-size: 13px; }
+  #tip .tl2 { color: var(--ink2); }
+  footer { color: var(--ink2); font-size: 12px; padding-top: 18px; padding-bottom: 30px; }
+  footer h4 { margin: 0 0 4px; color: var(--ink); font-size: 13px; }
+  footer ul { margin: 0; padding-left: 18px; }
+  .drop-on::after { content: "Drop result or case files to load"; position: fixed; inset: 10px; border: 3px dashed var(--series);
+         border-radius: 12px; background: color-mix(in srgb, var(--surface) 85%, transparent); display: grid; place-items: center;
+         font-size: 20px; color: var(--ink); z-index: 20; }
+  @media (max-width: 520px) { .tiles { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Race Link Ops — Policy Checker</h1>
+  <p class="sub">Pick a case to see whether the garage can start on the replay clip, which crew updates need action, and which policy to prefer.</p>
+  <div class="toolbar">
+    <label class="filebtn">Open result files…<input id="files" type="file" accept=".json,application/json" multiple></label>
+    <button id="loadServed" hidden>Load saved runs</button>
+    <label class="inline">Case <select id="caseSel"></select></label>
+    <span class="spacer"></span>
+    <label class="inline">Theme <select id="theme"><option value="light" selected>Light</option><option value="dark">Dark</option><option value="">Auto (system)</option></select></label>
+  </div>
+  <div id="msgs" role="status"></div>
+  <section id="caseinfo" aria-label="case settings"></section>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <div id="headline"></div>
+  <div class="grid" id="cards"></div>
+  <div class="empty" id="empty">
+    <p><strong>No results loaded yet.</strong></p>
+    <p>Drop one or more <code>--out</code> JSON files here, or use <em>Open result files…</em><br>
+       For a new case run with <code>--scenario-file</code>, also drop that case file so the page knows each update's deadline.</p>
+  </div>
+</main>
+<footer>
+  <h4>How the verdict is decided</h4>
+  <ul>
+    <li><strong>ACTION</strong>: the clip did not fully arrive by the upload limit, or an update was lost that some policy could have delivered (the link was up long enough before its deadline).</li>
+    <li><strong>CHECK</strong>: everything arrived, but an update had less than <span id="tightPct"></span> of its deadline to spare, the clip had less than <span id="clipPct"></span> of the limit to spare, or a miss cannot be judged without the case file.</li>
+    <li><strong>GO</strong>: full clip on time and every update that could be delivered was delivered.</li>
+    <li>An update created and expiring while the link is down is shown as <em>could not be sent</em>. It is not counted against the policy.</li>
+    <li>Delay = time from creation to arrival at the garage. p50/p90/p99 use delivered updates only (same as the simulator), so always read them next to the delivered count. With fewer than 100 updates, p99 equals the maximum.</li>
+    <li><strong>Which policy to prefer</strong> (headline): better verdict, then fewer lost updates; then the bigger <em>weakest-point headroom</em> (spare as % of the limit: the clip against its time limit, the worst delivered update against its deadline; under 1 point counts as a tie); then the other headroom; then lower p50, then lower p99 delay.</li>
+    <li>“Could have been delivered” is an optimistic bound: the link was up long enough to send this one update alone (including its own sending time on slow links) before its deadline.</li>
+  </ul>
+</footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+"use strict";
+// ---- config (kept in one place) ---------------------------------------------
+const CFG = {
+  TIGHT_FRACTION: 0.15,      // delivered with < 15% of its deadline spare -> CHECK
+  CLIP_SPARE_FRACTION: 0.05, // clip finished with < 5% of the limit spare -> CHECK
+  TICK_MS: 10,
+  GANTT_MAX_UPDATES: 12,     // above this, the timeline uses one compact lane
+  MAX_ACTION_LINES: 3,       // more lost updates of one kind than this -> one grouped action line
+  SERVED_DIRS: ["../evidence/", "../evidence/baseline/", "../runs/", "../review/", "../stress/"],
+};
+// Public cases from netlab/scenarios.py and netlab/checks.py (used when no case file is loaded).
+const PUB_BASE = { link_bps: 2_000_000, one_way_ms: 50, router_queue_bytes: 262_144, outages: [] };
+const PUBLIC = {
+  healthy: { upload_bytes: 20e6, limit_ms: 120000, ttl: { status: 1200 } },
+  busy:    { upload_bytes: 20e6, limit_ms: 120000, ttl: { "log-gauge": 850, "log-debris": 850, "check-camera": 850 } },
+  outage:  { upload_bytes: 20e6, limit_ms: 125000, outages: [[2000, 4000]],
+             ttl: { before: 1200, "camera-status": 500, "turn-4-replay-tag": 1500, after: 1200 },
+             allowed: { "camera-status": ["expired", "dropped"], "turn-4-replay-tag": ["delivered", "expired", "dropped"] } },
+  medium:  { upload_bytes: 40e6, limit_ms: 200000, ttl: { "log-gauge": 850, "check-camera-late": 850 } },
+  large:   { upload_bytes: 60e6, limit_ms: 290000, ttlDefault: 850 },
+};
+const NAMES = { "turn-4-replay-tag": "Turn 4 replay tag", "camera-status": "Camera status" };
+// What each known case tests (public cases: netlab/scenarios.py; stress cases: stress/make_stress.py v1.1 notes).
+const CASE_NOTES = {
+  healthy: "Baseline: a steady 2 Mb/s link and one status update.",
+  busy: "Three crew updates while the video keeps the queue full.",
+  outage: "The link drops from 2 to 4 s; two updates are created while it is down.",
+  medium: "A larger 40 MB clip and two updates far apart.",
+  large: "A 60 MB clip and 120 routine updates.",
+  "stress-01-fast-link": "Faster link (5 Mb/s): 60 MB needs 96 s at full speed, limit 110 s. Fails policies whose video queue is too small to fill a fast link.",
+  "stress-02-slow-link": "Slower link (1 Mb/s): a big video queue takes longer to drain, so updates wait longer behind it.",
+  "stress-03-long-outage": "A 15 s outage: long-life updates should survive it; short ones cannot.",
+  "stress-04-flapping": "Flapping link: ten 1.5 s outages. Routine updates every 4 s (850 ms), and a replay tag 0.5 s into each outage (3 s life).",
+  "stress-05-burst": "Burst: 40 updates in one step, then 40 updates 10 ms apart.",
+  "stress-06-tight-video": "Tight video: 60 MB plus a 2 s outage, limit 243 s (full speed needs about 242.2 s).",
+  "stress-07-drop-edge": "Updates in flight or queued at the moment the link drops.",
+  "stress-08-tight-deadline": "Tight update deadline (100 ms); the lowest possible delay is 60 ms.",
+  "stress-09-status-after-outage": "A short-life status created near the end of an outage: it can still arrive.",
+  "stress-10-small-router": "Small shared queue (50,000 B): video can fill it and block updates.",
+  "stress-11-long-delay": "Long one-way delay (300 ms) plus a 1 s outage.",
+  "stress-12-review-like": "The public outage pattern moved later, plus busy-style updates.",
+  "stress-13-outage-at-start": "The link is down from time 0 for 3 s.",
+  "stress-14-outage-near-end": "A 5 s outage near the end of the upload; limit 86 s (needs about 85.1 s).",
+  "stress-15-very-fast-link": "Very fast link (20 Mb/s): 100 MB needs 40 s at full speed, limit 50 s.",
+  "stress-16-very-slow-link": "Very slow link (0.5 Mb/s): 10 MB needs 160 s, limit 200 s.",
+};
+// -----------------------------------------------------------------------------
+
+const state = { runs: new Map(), scenarios: new Map(), predictions: new Map(), hidden: new Set(), caseSel: "", newCases: [] };
+const polKey = (p) => [p.bulk_rate_bps, p.bulk_queue_bytes, p.control_first, p.on_disconnect].join("/");
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else n.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) n.append(k);
+  return n;
+};
+const SVG = "http://www.w3.org/2000/svg";
+const sv = (tag, attrs = {}) => { const n = document.createElementNS(SVG, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
+const nf = (x) => x == null ? "—" : Math.round(x).toLocaleString("en-US");
+const sec = (ms, d = 2) => ms == null ? "—" : (ms / 1000).toFixed(d).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "") + " s";
+const mbps = (bps) => +(bps / 1e6).toFixed(1) + " Mb/s";
+const mb = (b) => (b / 1e6).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " MB";
+const pretty = (id) => NAMES[id] || id;
+
+function note(text) { $("msgs").append(el("div", { text })); }
+
+// ---- loading -----------------------------------------------------------------
+const isResult = (o) => o && typeof o === "object" && "scenario" in o && "commands" in o && "upload_bytes" in o && Array.isArray(o.events);
+const isScenario = (o) => o && typeof o === "object" && "link_bps" in o && Array.isArray(o.commands) && "limit_ms" in o;
+const isPrediction = (o) => o && typeof o === "object" && o.kind === "netlab-prediction" && o.policy && o.updates;
+
+function labelFor(file, caseName, fromAll) {
+  const stem = file.replace(/^.*\//, "").replace(/\.json$/i, "").replace(/-prediction$/i, "");
+  let role = /alternative/i.test(stem) ? "Alternative" : /starter/i.test(stem) ? "Starter"
+           : /(^|-)policy$|recommended/i.test(stem) ? "Recommended" : stem;
+  if (fromAll) role = (role === stem ? stem : role) + " (" + caseName + ")";
+  return role;
+}
+
+function ingest(obj, file) {
+  if (isResult(obj)) return addRun(obj, file, false);
+  if (isPrediction(obj)) {
+    state.predictions.set(obj.scenario + "|" + polKey(obj.policy), { file, label: labelFor(file, obj.scenario, false), rec: obj });
+    return 1;
+  }
+  if (isScenario(obj)) {
+    state.scenarios.set(obj.name, obj);
+    for (const run of state.runs.values()) delete run.a;   // re-judge with the new deadlines
+    state.newCases.push(obj.name);
+    return 1;
+  }
+  if (obj && typeof obj === "object" && !Array.isArray(obj)) {
+    const vals = Object.values(obj);
+    if (vals.length && vals.every(isResult)) { vals.forEach((r) => addRun(r, file, true)); return vals.length; }
+  }
+  note(`Skipped ${file}: not a netlab result (--out), a case file or a prediction.`);
+  return 0;
+}
+
+function addRun(result, file, fromAll) {
+  const id = file + "#" + result.scenario;
+  state.runs.set(id, { id, file, fromAll, label: labelFor(file, result.scenario, fromAll), result });
+  return 1;
+}
+
+async function loadFiles(fileList) {
+  $("msgs").replaceChildren();
+  let n = 0;
+  for (const f of fileList) {
+    try { n += ingest(JSON.parse(await f.text()), f.name); }
+    catch (e) { note(`Could not read ${f.name}: ${e.message}`); }
+  }
+  afterLoad(n);
+}
+
+async function loadUrls(urls) {
+  let n = 0;
+  for (const u of urls) {
+    try { const r = await fetch(u); if (!r.ok) throw new Error(r.status); n += ingest(await r.json(), decodeURIComponent(u.replace(/^\.\.\//, ""))); }
+    catch (e) { note(`Could not load ${u} (${e.message}).`); }
+  }
+  return n;
+}
+
+async function loadServed() {
+  $("msgs").replaceChildren();
+  const urls = [];
+  for (const dir of CFG.SERVED_DIRS) {
+    try {
+      const r = await fetch(dir); if (!r.ok) continue;
+      const html = await r.text();
+      for (const m of html.matchAll(/href="([^"?#]+\.json)"/gi)) urls.push(dir + m[1]);
+    } catch (_) { /* folder not served */ }
+  }
+  // case files first, so results that follow can find their deadlines
+  urls.sort((a, b) => (b.includes("/stress/") || b.includes("/review/")) - (a.includes("/stress/") || a.includes("/review/")));
+  const n = await loadUrls(urls);
+  afterLoad(n);
+}
+
+function afterLoad(n) {
+  if (!n && !state.runs.size && !state.predictions.size) note("No results found.");
+  // v1.13: no "case files loaded" note any more; the Case settings panel shows the selected case.
+  state.newCases = [];
+  const cases = [...new Set([...state.runs.values()].map((r) => r.result.scenario)
+                              .concat([...state.predictions.values()].map((p) => p.rec.scenario)))];
+  if (!cases.includes(state.caseSel)) {
+    const counts = cases.map((c) => [c, [...state.runs.values()].filter((r) => r.result.scenario === c).length]);
+    const pick = counts.find(([c, k]) => k >= 2) || counts.find(([c, k]) => k >= 1) || counts[0];
+    state.caseSel = pick ? pick[0] : "";
+  }
+  render();
+}
+
+// ---- analysis ----------------------------------------------------------------
+function caseInfo(r) {
+  const sc = state.scenarios.get(r.scenario);
+  if (sc) {
+    const ttl = Object.fromEntries(sc.commands.map((c) => [c.id, c.ttl_ms]));
+    const at = Object.fromEntries(sc.commands.map((c) => [c.id, c.at_ms]));
+    const mismatch = sc.upload_bytes !== r.upload_bytes || sc.limit_ms !== r.limit_ms;
+    return { source: "case file", ttl: (id) => ttl[id] ?? null, at: (id) => at[id], one_way_ms: sc.one_way_ms,
+             link_bps: sc.link_bps, outages: sc.outages || [], router: sc.router_queue_bytes, mismatch };
+  }
+  const p = PUBLIC[r.scenario];
+  if (p && p.upload_bytes === r.upload_bytes && p.limit_ms === r.limit_ms) {
+    const c = { ...PUB_BASE, ...p };
+    return { source: "public case", ttl: (id) => (c.ttl && c.ttl[id]) ?? c.ttlDefault ?? null, at: () => undefined,
+             one_way_ms: c.one_way_ms, link_bps: c.link_bps, outages: c.outages, router: c.router_queue_bytes,
+             allowed: c.allowed || {}, isPublic: true };
+  }
+  return { source: null, ttl: () => null, at: () => undefined, one_way_ms: null, link_bps: null, outages: null, router: null };
+}
+
+function bestCaseLatency(at, ttl, oneWay, outages, limit, linkBps) {
+  // Optimistic bound: earliest delivery any policy could get (queue empty, this update
+  // alone). Sending 200 B takes ceil(200 B / bytes per tick) ticks (1 tick at >= 160 kb/s),
+  // and the link must not drop while the packet is being sent or in flight.
+  const deadline = at + ttl;
+  const sendTicks = Math.max(1, Math.ceil(200 * 8000 / (linkBps * CFG.TICK_MS)));
+  for (let t = at; t < Math.min(deadline, limit); t += CFG.TICK_MS) {
+    const arrival = t + sendTicks * CFG.TICK_MS + oneWay;
+    if (arrival >= deadline) return null;
+    if (outages.some(([s, e]) => s <= t && t < e)) continue;
+    if (outages.some(([s]) => t < s && s <= arrival)) continue;
+    return arrival - at;
+  }
+  return null;
+}
+
+function analyze(run) {
+  if (run.a) return run.a;
+  const r = run.result;
+  let info = caseInfo(r);
+  const created = {}, ahead = {}, evOut = [];
+  let downAt = null, lastT = 0;
+  for (const e of r.events) {
+    lastT = Math.max(lastT, e.at_ms);
+    if (e.event === "command_created") created[e.command] = e.at_ms;
+    else if (e.event === "command_queued") ahead[e.command] = e.bytes_ahead;
+    else if (e.event === "link_down") downAt = e.at_ms;
+    else if (e.event === "link_up" && downAt != null) { evOut.push([downAt, e.at_ms]); downAt = null; }
+  }
+  const done = r.upload_complete_ms;
+  const end = Math.max(done ?? r.limit_ms, lastT);
+  if (downAt != null) evOut.push([downAt, end]);
+  if (info.source === "case file") {   // D: same updates, same creation times, same outage starts?
+    const ids = Object.keys(r.commands);
+    const sameUpdates = ids.every((id) => info.ttl(id) != null && (created[id] == null || created[id] === info.at(id)));
+    const starts = new Set(info.outages.map(([s]) => s));
+    const sameOutages = evOut.every(([s]) => starts.has(s));
+    if (!sameUpdates || !sameOutages || info.mismatch) {
+      info = { source: null, ttl: () => null, at: () => undefined, one_way_ms: null, link_bps: null, outages: null, router: null,
+               rejected: "The loaded case file does not match this result (" + (!sameUpdates ? "update names or creation times differ" :
+               !sameOutages ? "outage times differ" : "clip size or limit differ") + "), so it is not used." };
+    }
+  }
+  const outages = info.outages ?? evOut;
+
+  const updates = Object.entries(r.commands).map(([id, rec]) => {
+    const at = created[id] ?? info.at(id) ?? null;
+    const ttl = info.ttl(id);
+    const delivered = rec.status === "delivered";
+    const margin = delivered && ttl != null ? ttl - rec.latency_ms : null;
+    let cls;
+    if (delivered) cls = margin != null && margin < CFG.TIGHT_FRACTION * ttl ? "tight" : "ok";
+    else if (ttl == null || info.one_way_ms == null || info.link_bps == null || at == null) cls = "unknown";
+    else cls = bestCaseLatency(at, ttl, info.one_way_ms, outages, r.limit_ms, info.link_bps) == null ? "unavoidable" : "lost";
+    return { id, name: pretty(id), at, ttl, deadline: ttl != null && at != null ? at + ttl : null, status: rec.status,
+             latency: rec.latency_ms, resolved: rec.resolved_ms ?? null, attempts: rec.attempts, ahead: ahead[id], margin, cls };
+  }).sort((a, b) => (a.at ?? 0) - (b.at ?? 0));
+
+  const videoOk = r.upload_received_bytes === r.upload_bytes && done != null && done <= r.limit_ms;
+  const spare = videoOk ? r.limit_ms - done : null;
+  const span = done ?? r.limit_ms;
+  const downMs = outages.reduce((s, [a, b]) => s + Math.max(0, Math.min(b, span) - Math.max(a, 0)), 0);
+  const avgBps = r.upload_received_bytes * 8 / Math.max(1, (span - downMs) / 1000);
+  const capBps = Math.min(r.policy.bulk_queue_bytes * 800, r.policy.bulk_rate_bps);
+  const m = r.command_metrics || {};
+  const delivered = updates.filter((u) => u.status === "delivered");
+  const worst = delivered.filter((u) => u.margin != null).sort((a, b) => a.margin - b.margin)[0] || null;
+
+  // ---- actions & verdict ----
+  const acts = [];
+  if (!videoOk) {
+    let why;
+    if (info.link_bps && capBps < 0.98 * info.link_bps)
+      why = `The sender capped video at ${mbps(capBps)} on a ${mbps(info.link_bps)} link. Fix: bulk_queue_bytes ≥ ${nf(Math.ceil(info.link_bps / 800 / 1000) * 1000)} B and bulk_rate_bps ≥ link speed (or use the alternative policy).`;
+    else if (info.link_bps)
+      why = `The link (${mbps(info.link_bps)}) is the limit, not the policy. Ask for a longer upload window or a faster link.`;
+    else if (avgBps >= 0.95 * capBps)
+      why = `Video moved at about the sender cap (${mbps(capBps)}). If the link is faster, raise bulk_queue_bytes.`;
+    else why = `Video moved at ${mbps(avgBps)}, below the sender cap (${mbps(capBps)}): the link is the limit.`;
+    acts.push({ lvl: "crit", text: `Clip incomplete: ${mb(r.upload_received_bytes)} of ${mb(r.upload_bytes)} by the ${sec(r.limit_ms, 0)} limit. The engineer cannot review the full clip. ${why}` });
+  } else if (spare < CFG.CLIP_SPARE_FRACTION * r.limit_ms) {
+    acts.push({ lvl: "warn", text: `Clip arrived with only ${sec(spare)} to spare (limit ${sec(r.limit_ms, 0)}). A short outage would make it late.` });
+  }
+  // C: what held an update up, read from the evidence (bytes ahead when it was queued)
+  const vq = r.policy.bulk_queue_bytes;
+  const causeOf = (u) => u.ahead == null ? { why: "", fix: "on_disconnect = hold" }
+    : u.ahead > vq + 1000 ? { why: ` after waiting behind ${nf(u.ahead)} B, more than the ${nf(vq)} B video queue holds, so other updates were ahead of it (a burst)`,
+                              fix: "send fewer updates at once, or use a faster link" }
+    : { why: ` after waiting behind ${nf(u.ahead)} B of queued video`, fix: "smaller bulk_queue_bytes" };
+  const lostAll = updates.filter((x) => x.cls === "lost");
+  for (const group of ["dropped", "other"]) {
+    const lost = lostAll.filter((u) => (u.status === "dropped") === (group === "dropped"));
+    if (!lost.length) continue;
+    const worstAhead = lost.reduce((m, u) => (u.ahead ?? -1) > (m.ahead ?? -1) ? u : m, lost[0]);
+    const fix = group === "dropped" ? "on_disconnect = hold" : causeOf(worstAhead).fix;
+    if (lost.length > CFG.MAX_ACTION_LINES) {      // many alike: one line, not a wall of repeats
+      const aheads = lost.map((u) => u.ahead).filter((v) => v != null);
+      acts.push({ lvl: "crit", text: `${lost.length} updates were lost that could have been delivered (${lost.slice(0, 3).map((u) => "“" + u.name + "”").join(", ")}, …). ` +
+        (group === "dropped" ? "They were dropped while the link was down, but it came back before their deadlines."
+                             : `They expired; the worst one${causeOf(worstAhead).why}.`) + ` Resend the ones still needed. Fix: ${fix}.` });
+      continue;
+    }
+    for (const u of lost) {
+      const upAt = outages.map(([, e]) => e).filter((e) => e > (u.at ?? 0)).sort((a, b) => a - b)[0];
+      if (u.status === "dropped")
+        acts.push({ lvl: "crit", text: `Resend “${u.name}” by hand now. It was dropped at ${sec(u.resolved ?? u.at)} while the link was down, but the link was back at ${sec(upAt)}, before its deadline (${sec(u.deadline)}). Fix: on_disconnect = hold.` });
+      else {
+        const c = causeOf(u);
+        acts.push({ lvl: "crit", text: `Resend “${u.name}” by hand now. It ${u.status === "pending" ? "never arrived" : "expired at " + sec(u.resolved)}${c.why}.` +
+                   (u.ahead != null ? ` Fix: ${c.fix}.` : "") });
+      }
+    }
+  }
+  const tight = updates.filter((u) => u.cls === "tight");
+  if (tight.length) {
+    const t = tight.sort((a, b) => a.margin - b.margin)[0];
+    const c = causeOf(t);
+    acts.push({ lvl: "warn", text: `Thin margin on ${tight.length} update${tight.length > 1 ? "s" : ""}: the slowest (“${t.name}”) arrived in ${nf(t.latency)} ms against a ${nf(t.ttl)} ms deadline (${nf(t.margin)} ms spare)${c.why}. A small burst could miss.` +
+               (t.ahead != null ? ` Fix: ${c.fix}.` : "") });
+  }
+  const unknown = updates.filter((u) => u.cls === "unknown");
+  if (unknown.length)
+    acts.push({ lvl: "warn", text: `${unknown.length} update${unknown.length > 1 ? "s" : ""} missed (${unknown.map((u) => "“" + u.name + "”").slice(0, 4).join(", ")}${unknown.length > 4 ? ", …" : ""}). Load the case file to see if they could have been delivered.` });
+  for (const u of updates.filter((x) => x.cls === "unavoidable")) {
+    const fastest = Math.max(1, Math.ceil(200 * 8000 / (info.link_bps * CFG.TICK_MS))) * CFG.TICK_MS + info.one_way_ms;
+    const why = fastest >= u.ttl ? `its ${nf(u.ttl)} ms deadline is not longer than the fastest possible trip, ${nf(fastest)} ms (send + ${nf(info.one_way_ms)} ms one-way)`
+                                 : "the link was down until after its deadline, or dropped before it could arrive";
+    acts.push({ lvl: "info", text: `“${u.name}” could not reach the garage under any policy (created ${sec(u.at)}, deadline ${sec(u.deadline)}): ${why}. No policy fix; if it is still needed, ask the crew to send a fresh one.` });
+  }
+  const verdict = acts.some((a) => a.lvl === "crit") ? "ACTION" : acts.some((a) => a.lvl === "warn") ? "CHECK" : "GO";
+  const sendable = updates.filter((u) => u.cls !== "unavoidable").length;
+  if (verdict === "GO")
+    acts.unshift({ lvl: "good", text: `Engineer can start: full clip received at ${sec(done)} (${sec(spare)} spare). ${delivered.length}/${updates.length} updates on time` +
+                  (updates.length > sendable ? ` (${updates.length - sendable} could not be sent by any policy)` : "") +
+                  (worst ? `, worst margin ${nf(worst.margin)} ms.` : ".") });
+  const line = verdict === "GO" ? "Engineer can start on the clip. No action needed."
+             : verdict === "CHECK" ? "Everything arrived, but check the item below before relying on this setup."
+             : !videoOk ? "Clip is not complete. The engineer cannot start yet." : "An update the crew needs was lost. Resend it.";
+
+  // ---- public check (same rules as netlab/checks.py) ----
+  let course = null;
+  if (info.isPublic) {
+    const probs = [];
+    if (!videoOk) probs.push("video");
+    if (r.peak_queue_bytes > info.router) probs.push("queue");
+    for (const u of updates) {
+      const ok = (info.allowed[u.id] || ["delivered"]).includes(u.status);
+      if (!ok || (u.status === "delivered" && u.ttl != null && u.latency >= u.ttl)) probs.push(u.id);
+    }
+    course = probs.length ? "FAIL (" + probs.join(", ") + ")" : "PASS";
+  }
+  run.a = { r, info, updates, outages, videoOk, spare, done, capBps, avgBps, m, delivered, worst, acts, verdict, line,
+            sendable, lost: updates.filter((u) => u.cls === "lost").length, course };
+  return run.a;
+}
+
+// ---- rendering ---------------------------------------------------------------
+const SEV = { GO: 0, CHECK: 1, ACTION: 2 };
+const ICON = { crit: "✕", warn: "!", good: "✓", info: "i" };
+
+function policyText(p) {
+  return `queue ${nf(p.bulk_queue_bytes)} B · rate ${mbps(p.bulk_rate_bps)} · ${p.control_first ? "updates first" : "video first"} · ${p.on_disconnect} on disconnect`;
+}
+
+function render() {
+  $("tightPct").textContent = Math.round(CFG.TIGHT_FRACTION * 100) + "%";
+  $("clipPct").textContent = Math.round(CFG.CLIP_SPARE_FRACTION * 100) + "%";
+  const runs = [...state.runs.values()], preds = [...state.predictions.values()];
+  $("empty").hidden = runs.length + preds.length > 0;
+  // case selector
+  const cases = [...new Set(runs.map((r) => r.result.scenario).concat(preds.map((p) => p.rec.scenario)))].sort();
+  const sel = $("caseSel");
+  sel.replaceChildren(...cases.map((c) => {
+    const nr = runs.filter((r) => r.result.scenario === c).length, np = preds.filter((p) => p.rec.scenario === c).length;
+    const o = el("option", { value: c, text: c + " (" + [nr ? nr + " run" + (nr > 1 ? "s" : "") : null, np ? np + " prediction" + (np > 1 ? "s" : "") : null].filter(Boolean).join(", ") + ")" });
+    if (c === state.caseSel) o.selected = true; return o; }));
+  sel.disabled = !cases.length;
+  renderCaseInfo(state.caseSel, runs.find((r) => r.result.scenario === state.caseSel));
+  // chips for the selected case
+  const inCase = runs.filter((r) => r.result.scenario === state.caseSel);
+  $("chips").replaceChildren(...inCase.map((run) => {
+    const a = analyze(run);
+    const cb = el("input", { type: "checkbox", "aria-label": "show " + run.label });
+    cb.checked = !state.hidden.has(run.id);
+    cb.addEventListener("change", () => { cb.checked ? state.hidden.delete(run.id) : state.hidden.add(run.id); render(); });
+    const lv = a.verdict === "GO" ? "good" : a.verdict === "CHECK" ? "warn" : "crit";
+    return el("label", { class: "chip" }, cb, el("span", { class: "ico " + lv, text: ICON[lv], "aria-hidden": "true" }),
+              el("span", { text: run.label + " · " + a.verdict }), el("span", { class: "file", text: run.file }));
+  }));
+  const shown = inCase.filter((r) => !state.hidden.has(r.id));
+  const tMax = Math.max(1, ...shown.map((r) => timelineEnd(analyze(r))));
+  // a prediction with no loaded result for the same policy is shown on its own (before the run)
+  const runKeys = new Set(inCase.map((r) => r.result.scenario + "|" + polKey(r.result.policy)));
+  const predOnly = preds.filter((p) => p.rec.scenario === state.caseSel && !runKeys.has(p.rec.scenario + "|" + polKey(p.rec.policy)));
+  $("cards").replaceChildren(...predOnly.map(predCard), ...shown.map((r) => card(r, tMax)));
+  drawTimelines();
+  renderHeadline(shown);
+}
+const drawTimelines = () => document.querySelectorAll(".tlbox").forEach((b) => b._draw());
+let resizeTimer;
+addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(drawTimelines, 120); });
+
+// v1.13: settings of the selected case (case file, else the public table, else what the result shows)
+function renderCaseInfo(name, run) {
+  const box = $("caseinfo"); box.replaceChildren();
+  if (!name) return;
+  const sc = state.scenarios.get(name);
+  const pub = PUBLIC[name] ? { ...PUB_BASE, ...PUBLIC[name] } : null;
+  const src = sc ? "case file" : pub ? "public case" : run ? "result file (link settings unknown: load the case file)" : null;
+  if (!src) return;
+  const r = run ? run.result : null;
+  const L = sc ? sc.link_bps : pub ? pub.link_bps : null;
+  const d = sc ? sc.one_way_ms : pub ? pub.one_way_ms : null;
+  const q = sc ? sc.router_queue_bytes : pub ? pub.router_queue_bytes : null;
+  const up = sc ? sc.upload_bytes : pub ? pub.upload_bytes : r.upload_bytes;
+  const lim = sc ? sc.limit_ms : pub ? pub.limit_ms : r.limit_ms;
+  const outs = sc ? (sc.outages || []) : pub ? pub.outages : null;
+  const cmds = sc ? sc.commands : null;
+  const nUpd = cmds ? cmds.length : r ? Object.keys(r.commands).length : null;
+  const ttls = cmds ? cmds.map((c) => c.ttl_ms) : pub && pub.ttl ? Object.values(pub.ttl) : pub && pub.ttlDefault ? [pub.ttlDefault] : [];
+  const full = L ? up * 8 / L * 1000 : null;
+  const cap = 6000 * 800;  // recommended policy: bulk_queue_bytes 6,000 -> 6 whole chunks x 0.8 Mb/s = 4.8 Mb/s (v1.15)
+  const outTxt = outs == null ? "unknown" : !outs.length ? "none"
+    : outs.length <= 3 ? outs.map(([a, b]) => `${sec(a, 2)}–${sec(b, 2)}`).join(", ")
+    : `${outs.length} outages, ${sec(outs.reduce((t, [a, b]) => t + b - a, 0), 1)} down in total`;
+  const kv = (k, v, t) => el("div", t ? { title: t } : {}, el("span", { text: k }), el("b", { text: v }));
+  box.append(
+    el("p", { class: "ct" }, el("strong", { text: `Case settings: “${name}”` }), el("span", { class: "cn", text: `  · from the ${src}` })),
+    CASE_NOTES[name] ? el("p", { class: "cn", text: CASE_NOTES[name] }) : el("span"),
+    el("div", { class: "kv" },
+      kv("Link speed", L ? `${+(L / 1e6).toFixed(2)} Mb/s` + (L > cap ? " (above our 4.8 Mb/s video cap)" : "") : "unknown", "link_bps"),
+      kv("One-way delay", d != null ? `${nf(d)} ms` : "unknown", "one_way_ms"),
+      kv("Shared queue", q != null ? `${nf(q)} B` : "unknown", "router_queue_bytes"),
+      kv("Clip", `${mb(up)} by ${sec(lim, 0)}`, "upload_bytes, limit_ms"),
+      kv("Clip at full link speed", full ? `${sec(full, 1)} (${Math.round(100 * full / lim)}% of the limit)` : "unknown", "clip bytes x 8 / link speed, no outages"),
+      kv("Outages", outTxt, "outages"),
+      kv("Crew updates", nUpd != null ? `${nUpd}` + (ttls.length ? `, deadlines ${Math.min(...ttls) === Math.max(...ttls) ? nf(ttls[0]) : nf(Math.min(...ttls)) + "–" + nf(Math.max(...ttls))} ms` : "") : "unknown", "commands: count and ttl_ms")));
+}
+
+function renderHeadline(shown) {
+  const box = $("headline"); box.replaceChildren();
+  if (shown.length < 2) return;
+  // rank (v1.6): verdict, lost updates, clip complete, weakest-point headroom, other headroom,
+  // p50 delay, p99 delay, clip time. Headroom = spare / limit; differences under 1 point tie.
+  const HEAD_TIE = 0.01;
+  const room = (a) => {
+    const parts = [];
+    if (a.videoOk) parts.push({ what: "clip", h: a.spare / a.r.limit_ms });
+    const ups = a.updates.filter((u) => u.status === "delivered" && u.ttl && u.margin != null);
+    if (ups.length) {
+      const w = ups.reduce((m, u) => (u.margin / u.ttl < m.margin / m.ttl ? u : m), ups[0]);
+      parts.push({ what: `update “${w.name}”`, h: w.margin / w.ttl });
+    }
+    parts.sort((p, q) => p.h - q.h);
+    return { weak: parts[0] ?? null, other: parts[1] ?? null };
+  };
+  const pct = (x) => `${(100 * x.h).toFixed(1)}% (${x.what})`;
+  const kind = (x) => (x.what === "clip" ? "clip" : "worst-update");
+  const hText = (p, q, tail) => kind(p) === kind(q)
+    ? `${kind(p)} headroom ${(100 * p.h).toFixed(1)}% vs ${(100 * q.h).toFixed(1)}%${tail}`
+    : `weakest-point headroom ${pct(p)} vs ${pct(q)}${tail}`;
+  // each step: [name, value of x, value of y, compare (<0 = x better), text]
+  const steps = (x, y) => {
+    const rx = room(x), ry = room(y), hcmp = (p, q) => (p && q && Math.abs(p.h - q.h) >= HEAD_TIE ? q.h - p.h : 0);
+    return [
+      ["verdict", SEV[x.verdict] - SEV[y.verdict], `verdict ${x.verdict} vs ${y.verdict}`],
+      ["lost", x.lost - y.lost, `lost updates ${x.lost} vs ${y.lost}`],
+      ["clip", (x.videoOk ? 0 : 1) - (y.videoOk ? 0 : 1), "the other leaves the clip incomplete"],
+      ["weak", hcmp(rx.weak, ry.weak), rx.weak && ry.weak ? hText(rx.weak, ry.weak, "") : ""],
+      ["other", hcmp(rx.other, ry.other), rx.other && ry.other ? hText(rx.other, ry.other, ` (their ${kind(rx.weak)} headroom tied)`) : ""],
+      ["p50", (x.m.p50_ms ?? 1e9) - (y.m.p50_ms ?? 1e9), `update delay p50 ${nf(x.m.p50_ms)} vs ${nf(y.m.p50_ms)} ms (both headrooms tied)`],
+      ["p99", (x.m.p99_ms ?? 1e9) - (y.m.p99_ms ?? 1e9), `update delay p99 ${nf(x.m.p99_ms)} vs ${nf(y.m.p99_ms)} ms (headrooms and p50 tied)`],
+      ["done", (x.done ?? 1e12) - (y.done ?? 1e12), `clip done ${sec(x.done)} vs ${sec(y.done)}`],
+    ];
+  };
+  const decide = (x, y) => steps(x, y).find((st) => st[1] !== 0) || null;
+  const cmp = (x, y) => { const d = decide(x.a, y.a); return d ? d[1] : 0; };
+  const ranked = shown.map((run) => ({ run, a: analyze(run) })).sort(cmp);
+  const best = ranked[0];
+  const items = [];
+  for (const other of ranked.slice(1)) {
+    const d = [], A = best.a, B = other.a;
+    if (A.verdict !== B.verdict) d.push(`verdict ${A.verdict} vs ${B.verdict}`);
+    if (A.lost !== B.lost) d.push(`${B.lost - A.lost} fewer lost update${B.lost - A.lost > 1 ? "s" : ""}`);
+    if (A.delivered.length !== B.delivered.length) d.push(`delivers ${A.delivered.length} vs ${B.delivered.length} updates`);
+    if (!B.videoOk && A.videoOk) d.push(`${other.run.label} leaves the clip incomplete`);
+    for (const p of ["p50", "p99"]) {
+      const x = A.m[p + "_ms"], y = B.m[p + "_ms"];
+      if (x != null && y != null && x !== y) d.push(`update delay ${p} ${nf(x)} vs ${nf(y)} ms`);
+    }
+    if (A.worst && B.worst && A.worst.margin !== B.worst.margin) d.push(`worst margin ${nf(A.worst.margin)} vs ${nf(B.worst.margin)} ms`);
+    if (A.done != null && B.done != null && Math.abs(A.done - B.done) >= 500) d.push(`clip done ${sec(A.done)} vs ${sec(B.done)}`);
+    else if (A.videoOk && B.videoOk && d.length) d.push("same clip time");
+    const why = decide(A, B);
+    items.push((why ? `Versus ${other.run.label} — decided by ${why[2]}. ` : `Same result as ${other.run.label}. `) + (d.length ? `Differences: ${d.join("; ")}.` : ""));
+  }
+  const tie = ranked.every((x) => cmp(best, x) === 0);
+  const why = ranked.length > 1 ? decide(best.a, ranked[1].a) : null;
+  box.append(el("section", { class: `headline rec v-${best.a.verdict}`, "aria-label": "recommendation" },
+    el("div", { class: "rectitle" },
+      tie ? el("h2", { text: `On “${state.caseSel}” the loaded runs give the same result.` })
+          : el("h2", {}, el("span", { text: `On “${state.caseSel}”, prefer the` }),
+                         el("span", { class: "pick", text: /^(Recommended|Alternative|Starter)$/.test(best.run.label) ? best.run.label + " policy" : best.run.label }),
+                         el("span", { class: "badge", title: "verdict of the preferred policy", text: best.a.verdict }))),
+    why ? el("p", { class: "decided" }, el("strong", { text: `Decided by (vs ${ranked[1].run.label}): ` }), el("span", { text: `${why[2]}.` })) : el("span"),
+    headroomChart(ranked, why ? why[0] : null),
+    el("details", {}, el("summary", { text: "Every difference, run by run" }), el("ul", {}, ...items.map((t) => el("li", { text: t }))))));
+}
+
+// v1.11: one combined chart for the recommendation box. Rows = runs (ranked), columns = the four
+// ranking measures, each with its own scale: clip and worst-update headroom (0-100 %, higher is
+// better, CHECK limit dashed), update delay p50 and p99 (0 to the largest p99 shown, lower is better).
+function headroomChart(ranked, decidedBy) {
+  const rows = ranked.map((x, i) => {
+    const a = x.a, ups = a.updates.filter((u) => u.status === "delivered" && u.ttl && u.margin != null);
+    const w = ups.length ? ups.reduce((m, u) => (u.margin / u.ttl < m.margin / m.ttl ? u : m), ups[0]) : null;
+    return { rank: i + 1, label: x.run.label, a, clip: a.videoOk ? a.spare / a.r.limit_ms : null, w, upd: w ? w.margin / w.ttl : null,
+             p50: a.m.p50_ms ?? null, p99: a.m.p99_ms ?? null };
+  });
+  const weakOf = (r) => (r.clip == null || r.upd == null ? null : r.clip <= r.upd ? "clip" : "upd");
+  const top = rows.slice(0, 2);
+  const decidedCol = decidedBy === "weak" ? (top.every((r) => weakOf(r) === "clip") ? "clip" : top.every((r) => weakOf(r) === "upd") ? "upd" : null)
+                   : decidedBy === "other" ? (top.every((r) => weakOf(r) === "clip") ? "upd" : top.every((r) => weakOf(r) === "upd") ? "clip" : null)
+                   : decidedBy === "p50" || decidedBy === "p99" ? decidedBy : null;
+  const msMax = Math.max(1, ...rows.map((r) => r.p99 ?? 0), ...rows.map((r) => r.p50 ?? 0));
+  const cols = [
+    { key: "clip", title: "Clip headroom", sub: `% of time limit left · higher is better · dashed = CHECK (${Math.round(CFG.CLIP_SPARE_FRACTION * 100)}%)`,
+      frac: (v) => v, lim: CFG.CLIP_SPARE_FRACTION, fmt: (v) => `${(100 * v).toFixed(1)}%`, na: "clip incomplete", axis: ["0%", "100%"],
+      tip: (r) => r.clip == null ? `${r.label}: clip incomplete` : `${r.label}: clip done at ${sec(r.a.done)}, ${sec(r.a.spare)} spare of ${sec(r.a.r.limit_ms, 0)}` },
+    { key: "upd", title: "Worst-update headroom", sub: `% of its deadline left · higher is better · dashed = CHECK (${Math.round(CFG.TIGHT_FRACTION * 100)}%)`,
+      frac: (v) => v, lim: CFG.TIGHT_FRACTION, fmt: (v) => `${(100 * v).toFixed(1)}%`, na: "none delivered", axis: ["0%", "100%"],
+      tip: (r) => r.w == null ? `${r.label}: no update delivered` : `${r.label}: worst update “${r.w.name}” arrived in ${nf(r.w.latency)} ms of ${nf(r.w.ttl)} ms (${nf(r.w.margin)} ms spare)` },
+    { key: "p50", title: "Update delay p50", sub: "typical update · lower is better", frac: (v) => v / msMax, lim: null,
+      fmt: (v) => `${nf(v)} ms`, na: "none delivered", axis: ["0", `${nf(msMax)} ms`], tip: (r) => `${r.label}: half the delivered updates took ${nf(r.p50)} ms or less` },
+    { key: "p99", title: "Update delay p99", sub: "slowest updates · lower is better", frac: (v) => v / msMax, lim: null,
+      fmt: (v) => `${nf(v)} ms`, na: "none delivered", axis: ["0", `${nf(msMax)} ms`], tip: (r) => `${r.label}: 99 % of the delivered updates took ${nf(r.p99)} ms or less` },
+  ];
+  const g = el("div", { class: "hr-comb", role: "table", "aria-label": "ranking measures per run" });
+  g.append(el("div", { class: "hc-h" }));
+  for (const c of cols)
+    g.append(el("div", { class: "hc-h" + (c.key === decidedCol ? " dcol" : "") },
+      el("div", { class: "t" }, el("span", { text: c.title }), ...(c.key === decidedCol ? [el("span", { class: "tag", text: "decided here" })] : [])),
+      el("div", { class: "sub", text: c.sub })));
+  for (const r of rows) {
+    g.append(el("div", { class: "lab" + (r.rank === 1 ? " first" : "") }, el("span", { text: `${r.rank} · ${r.label}` }), el("span", { class: "vd", text: r.a.verdict })));
+    for (const c of cols) {
+      const v = r[c.key], cell = el("div", { class: "hc-c" + (c.key === decidedCol ? " dcol" : ""), title: c.tip(r) });
+      if (v == null) cell.append(el("div", { class: "na", text: c.na }));
+      else cell.append(el("div", { class: "hr-track" }, el("div", { class: "b", style: `width:${Math.max(0, Math.min(1, c.frac(v))) * 100}%` }),
+                          ...(c.lim != null ? [el("div", { class: "lim", style: `left:${c.lim * 100}%` })] : [])),
+                       el("div", { class: "val", text: c.fmt(v) }));
+      g.append(cell);
+    }
+  }
+  g.append(el("div"));
+  for (const c of cols) g.append(el("div", { class: "hc-ax" + (c.key === decidedCol ? " dcol" : "") }, el("span", { text: c.axis[0] }), el("span", { text: c.axis[1] })));
+  return el("div", { class: "hc-wrap" }, g);
+}
+
+function card(run, tMax) {
+  const a = analyze(run), r = a.r;
+  const c = el("section", { class: "card", "aria-label": run.label });
+  c.append(el("h3", { text: run.label }),
+           el("div", { class: "meta", text: `${run.file} · case “${r.scenario}”` + (a.info.source ? ` · deadlines from ${a.info.source}` : " · deadlines unknown (load the case file)") }));
+  if (a.info.rejected) c.append(el("div", { class: "meta", text: "Warning: " + a.info.rejected }));
+  c.append(el("div", { class: "verdict v-" + a.verdict }, el("span", { class: "badge", text: a.verdict }), el("span", { class: "line", text: a.line })));
+  const actLi = (x) => el("li", {}, el("span", { class: "ico " + x.lvl, text: ICON[x.lvl], "aria-label": x.lvl }), el("span", { text: x.text }));
+  c.append(el("ul", { class: "actions" }, ...a.acts.filter((x) => x.lvl !== "info").map(actLi)));
+  const notes = a.acts.filter((x) => x.lvl === "info");      // v1.9: updates no policy could deliver, folded by default
+  if (notes.length)
+    c.append(el("details", { class: "notes" },
+      el("summary", { text: `${notes.length} update${notes.length > 1 ? "s" : ""} could not be sent by any policy (not counted)` }),
+      el("ul", { class: "actions" }, ...notes.map(actLi))));
+
+  // three key measures
+  // complete: time used / limit; incomplete: share of the clip that arrived (critical colour)
+  const pct = a.videoOk ? Math.min(100, 100 * a.done / r.limit_ms) : 100 * r.upload_received_bytes / r.upload_bytes;
+  const clip = el("div", { class: "tile" }, el("div", { class: "k", text: "Clip at the garage" }),
+    el("div", { class: "v", text: a.videoOk ? sec(a.done, 1) : "Incomplete" }),
+    el("div", { class: "s", text: a.videoOk ? `of ${sec(r.limit_ms, 0)} limit · ${sec(a.spare, 1)} spare` : `${mb(r.upload_received_bytes)} of ${mb(r.upload_bytes)} by ${sec(r.limit_ms, 0)}` }),
+    el("div", { class: "bar", title: a.videoOk ? "clip time / limit" : "share of clip received" },
+       el("span", { style: `width:${pct.toFixed(1)}%` + (a.videoOk ? "" : ";background:var(--crit)") })));
+  const upd = el("div", { class: "tile" }, el("div", { class: "k", text: "Crew updates on time" }),
+    el("div", { class: "v", text: `${a.delivered.length}/${a.updates.length}` }),
+    el("div", { class: "s", text: [a.lost ? `${a.lost} lost` : "0 lost",
+      a.updates.length - a.sendable ? `${a.updates.length - a.sendable} could not be sent` : null,
+      a.updates.some((u) => u.cls === "unknown") ? "some not judged" : null].filter(Boolean).join(" · ") }));
+  const w = a.worst;
+  const maxLat = a.delivered.length ? Math.max(...a.delivered.map((u) => u.latency)) : null;
+  const dly = el("div", { class: "tile" }, el("div", { class: "k", text: "Update delay p99" }),
+    el("div", { class: "v", text: a.m.p99_ms == null ? "—" : nf(a.m.p99_ms) + " ms" }),
+    el("div", { class: "s", text: `max ${nf(maxLat)} ms` + (w ? ` · worst margin ${nf(w.margin)} of ${nf(w.ttl)} ms` : ` · p50 ${nf(a.m.p50_ms)} ms`) }));
+  c.append(el("div", { class: "tiles" }, clip, upd, dly));
+  const pred = state.predictions.get(r.scenario + "|" + polKey(r.policy));
+  if (pred) c.append(predVsMeasured(pred, a));
+
+  // timeline (drawn at the card's real width after the card is in the page)
+  c.append(el("div", { class: "section-title", text: "What happened to each update (time since start)" }));
+  const box = el("div", { class: "tlbox" });
+  box._draw = () => box.replaceChildren(timeline(a, tMax, Math.max(260, box.clientWidth)));
+  c.append(box);
+  c.append(el("div", { class: "legend" },
+    lg("dot", "created"), lg("ok", "arrived"), lg("miss", "lost"), lg("na", "could not be sent"), lg("dl", "deadline"), lg("down", "link down")));
+
+  // details
+  const kv = el("dl", { class: "kv" });
+  const add = (k, v) => kv.append(el("dt", { text: k }), el("dd", { text: v }));
+  add("Policy", policyText(r.policy));
+  add("Sender video cap", `${mbps(a.capBps)} (queue × 800 b/s, or rate if lower)` + (a.info.link_bps ? ` · link ${mbps(a.info.link_bps)}` : ""));
+  add("Delay p50 / p90 / p99", `${nf(a.m.p50_ms)} / ${nf(a.m.p90_ms)} / ${nf(a.m.p99_ms)} ms`);
+  add("Delivered · expired · dropped · pending", `${a.m.delivered ?? "—"} · ${a.m.expired ?? "—"} · ${a.m.dropped ?? "—"} · ${a.m.pending ?? "—"}`);
+  add("Link down", a.outages.length ? a.outages.map(([s, e]) => `${sec(s)}–${sec(e)}`).join(", ") : "never");
+  add("Peak shared queue", `${nf(r.peak_queue_bytes)} B` + (a.info.router ? ` of ${nf(a.info.router)} B` : ""));
+  if (a.course) add("Public check", a.course);
+  c.append(el("details", {}, el("summary", { text: "Details" }), kv));
+  c.append(updateTable(a));
+  return c;
+}
+
+function predSummary(rec) {
+  const n = Object.keys(rec.updates).length;
+  const b = rec.summary.borderline || 0;
+  return `Clip ≈ ${sec(rec.clip_ms)} of ${sec(rec.limit_ms, 0)} (${rec.clip_on_time ? "on time" : "LATE"}); ` +
+         `${rec.summary.delivered}/${n} updates delivered` + (b ? `, ${b} borderline` : "") +
+         `; p99 ≈ ${rec.summary.p99_ms == null ? "n/a" : nf(rec.summary.p99_ms) + " ms"}`;
+}
+
+function predCard(p) {
+  const rec = p.rec, c = el("section", { class: "card", "aria-label": "prediction " + p.label });
+  c.append(el("h3", { text: p.label + " — prediction" }),
+           el("div", { class: "meta", text: `${p.file} · made before the run by the five rules (analysis/predict.py)` }),
+           el("div", { class: "verdict v-PRED" }, el("span", { class: "badge", text: "PREDICTED" }), el("span", { class: "line", text: predSummary(rec) })));
+  const missed = Object.entries(rec.updates).filter(([, v]) => v.status !== "delivered" && v.status !== "borderline").map(([k, v]) => `“${pretty(k)}” ${v.status}`);
+  const border = Object.entries(rec.updates).filter(([, v]) => v.status === "borderline")
+    .map(([k, v]) => `“${pretty(k)}” (${v.range_ms ? v.range_ms[0] + "–" + v.range_ms[1] : "?"} ms vs ${v.ttl_ms ?? "?"} ms deadline)`);
+  c.append(el("ul", { class: "actions" },
+    el("li", {}, el("span", { class: "ico info", text: "i" }), el("span", { text: missed.length ? "Not delivered (predicted): " + missed.slice(0, 6).join(", ") + (missed.length > 6 ? ", …" : "") + "." : "No update predicted to be lost." })),
+    ...(border.length ? [el("li", {}, el("span", { class: "ico info", text: "i" }), el("span", { text: "Borderline, may go either way: " + border.slice(0, 4).join(", ") + (border.length > 4 ? `, … (${border.length} in all)` : "") + "." }))] : []),
+    el("li", {}, el("span", { class: "ico info", text: "i" }), el("span", { text: "Run the case, then load its result: this card turns into predicted vs measured." }))));
+  return c;
+}
+
+function predVsMeasured(p, a) {
+  const rec = p.rec, n = a.updates.length;
+  const border = a.updates.filter((u) => rec.updates[u.id] && rec.updates[u.id].status === "borderline");
+  const differ = a.updates.filter((u) => rec.updates[u.id] && rec.updates[u.id].status !== "borderline" && (rec.updates[u.id].status === "delivered") !== (u.status === "delivered"));
+  const row = (k, pv, mv, d) => el("tr", {}, el("td", { class: "l", text: k }), el("td", { text: pv }), el("td", { text: mv }), el("td", { class: "diff", text: d }));
+  const dClip = a.done != null ? Math.round(a.done - rec.clip_ms) : null;
+  const dP99 = rec.summary.p99_ms != null && a.m.p99_ms != null ? a.m.p99_ms - rec.summary.p99_ms : null;
+  const tb = el("tbody", {},
+    row("Clip time", sec(rec.clip_ms), a.done != null ? sec(a.done) : "incomplete", dClip == null ? (rec.clip_on_time ? "predicted on time, was late" : "both late") : (dClip >= 0 ? "+" : "") + nf(dClip) + " ms"),
+    row("Updates delivered", border.length ? `${rec.summary.delivered}–${rec.summary.delivered + border.length}/${n}` : `${rec.summary.delivered}/${n}`, `${a.delivered.length}/${n}`,
+        a.delivered.length === rec.summary.delivered && !border.length ? "same"
+        : a.delivered.length >= rec.summary.delivered && a.delivered.length <= rec.summary.delivered + border.length ? "inside the range"
+        : (a.delivered.length - rec.summary.delivered > 0 ? "+" : "") + (a.delivered.length - rec.summary.delivered)),
+    row("Delay p99", rec.summary.p99_ms == null ? "—" : nf(rec.summary.p99_ms) + " ms", a.m.p99_ms == null ? "—" : nf(a.m.p99_ms) + " ms", dP99 == null ? "—" : (dP99 >= 0 ? "+" : "") + nf(dP99) + " ms"),
+    ...(border.length ? [row("Borderline (either way)", `${border.length}`, `${border.filter((u) => u.status === "delivered").length} arrived, ${border.filter((u) => u.status !== "delivered").length} did not`, "allowed")] : []),
+    row("Different outcome", "", "", differ.length ? differ.map((u) => u.name).slice(0, 4).join(", ") + (differ.length > 4 ? ", …" : "") : "none"));
+  const ok = differ.length === 0 && (a.videoOk === rec.clip_on_time);
+  return el("div", {},
+    el("div", { class: "section-title", text: `Prediction made before the run vs measured — ${ok ? "outcomes as predicted" : "prediction missed something: say which rule"}` }),
+    el("div", { style: "overflow-x:auto;margin-bottom:10px" }, el("table", {},
+      el("thead", {}, el("tr", {}, ...["", "Predicted", "Measured", "Difference"].map((h, i) => el("th", { class: i ? "" : "l", text: h })))), tb)));
+}
+
+function lg(kind, text) {
+  const s = sv("svg", { width: 16, height: 10, "aria-hidden": "true" });
+  if (kind === "dot") s.append(sv("circle", { cx: 8, cy: 5, r: 3, fill: "none", stroke: "var(--ink2)", "stroke-width": 1.5 }));
+  if (kind === "ok") { s.append(sv("line", { x1: 0, y1: 5, x2: 11, y2: 5, stroke: "var(--ink)", "stroke-width": 2 })); s.append(sv("rect", { x: 10, y: 1, width: 6, height: 8, rx: 1, fill: "var(--ink)" })); }
+  if (kind === "miss") { s.append(sv("line", { x1: 0, y1: 5, x2: 10, y2: 5, stroke: "var(--crit)", "stroke-width": 2, "stroke-dasharray": "3 2" })); s.append(sv("path", { d: "M10 1 L16 9 M16 1 L10 9", stroke: "var(--crit)", "stroke-width": 2 })); }
+  if (kind === "na") s.append(sv("path", { d: "M4 5 L12 5", stroke: "var(--ink2)", "stroke-width": 2 }));
+  if (kind === "dl") s.append(sv("line", { x1: 8, y1: 0, x2: 8, y2: 10, stroke: "var(--ink2)", "stroke-width": 1.5 }));
+  if (kind === "down") s.append(sv("rect", { x: 0, y: 0, width: 16, height: 10, fill: "var(--down)" }));
+  return el("span", {}, s, document.createTextNode(text));
+}
+
+function timelineEnd(a) {
+  let t = 0;
+  for (const u of a.updates) t = Math.max(t, u.resolved ?? 0, u.deadline ?? 0, u.at ?? 0);
+  for (const [, e] of a.outages) if (e <= (a.done ?? a.r.limit_ms)) t = Math.max(t, e);
+  return t * 1.04 + 100;
+}
+
+function timeline(a, tMax, W) {
+  const gantt = a.updates.length <= CFG.GANTT_MAX_UPDATES;
+  const L = gantt ? Math.min(130, Math.round(W * 0.32)) : 20, R = 12;
+  const maxChars = Math.max(8, Math.floor((L - 10) / 5.8));
+  const rowH = 20, rows = gantt ? Math.max(1, a.updates.length) : 1, top = 4, H = top + rows * rowH + 24;
+  const x = (t) => L + (W - L - R) * Math.min(1, Math.max(0, t / tMax));
+  const s = sv("svg", { class: "tl", viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img",
+    "aria-label": `Timeline of ${a.updates.length} updates over ${sec(tMax, 1)}; full values in the update table below` });
+  // link-down bands
+  for (const [s0, e0] of a.outages) if (s0 < tMax)
+    s.append(sv("rect", { x: x(s0), y: top, width: Math.max(1.5, x(e0) - x(s0)), height: rows * rowH, fill: "var(--down)" }));
+  // axis
+  const ay = top + rows * rowH + 4;
+  s.append(sv("line", { x1: L, y1: ay, x2: W - R, y2: ay, stroke: "var(--axis)" }));
+  const step = niceStep(tMax / Math.max(3, Math.floor((W - L) / 70)));
+  for (let t = 0; t <= tMax; t += step) {
+    s.append(sv("line", { x1: x(t), y1: ay, x2: x(t), y2: ay + 4, stroke: "var(--axis)" }));
+    const tx = sv("text", { x: x(t), y: ay + 16, "text-anchor": "middle" }); tx.textContent = (t / 1000).toFixed(step < 1000 ? 1 : 0) + " s"; s.append(tx);
+  }
+  a.updates.forEach((u, i) => {
+    const y = gantt ? top + i * rowH + rowH / 2 : top + rowH / 2;
+    if (gantt) { const lab = sv("text", { x: L - 8, y: y + 4, "text-anchor": "end" }); lab.textContent = trunc(u.name, maxChars); s.append(lab); }
+    if (u.at == null) return;
+    const end = u.resolved ?? u.deadline ?? u.at;
+    if (gantt && u.deadline != null) s.append(sv("line", { x1: x(u.deadline), y1: y - 7, x2: x(u.deadline), y2: y + 7, stroke: "var(--ink2)", "stroke-width": 1.5 }));
+    if (u.cls === "ok" || u.cls === "tight") {
+      s.append(sv("line", { x1: x(u.at), y1: y, x2: x(end), y2: y, stroke: "var(--ink)", "stroke-width": 2 }));
+      s.append(sv("rect", { x: x(end) - 2, y: y - 4, width: 5, height: 8, rx: 1, fill: u.cls === "tight" ? "var(--warn)" : "var(--ink)" }));
+    } else if (u.cls === "unavoidable") {
+      s.append(sv("line", { x1: x(u.at), y1: y, x2: x(end), y2: y, stroke: "var(--ink2)", "stroke-width": 2, "stroke-dasharray": "1 3" }));
+    } else {
+      s.append(sv("line", { x1: x(u.at), y1: y, x2: x(end), y2: y, stroke: "var(--crit)", "stroke-width": 2, "stroke-dasharray": "3 2" }));
+      s.append(sv("path", { d: `M${x(end) - 4} ${y - 4} L${x(end) + 4} ${y + 4} M${x(end) + 4} ${y - 4} L${x(end) - 4} ${y + 4}`, stroke: "var(--crit)", "stroke-width": 2 }));
+    }
+    s.append(sv("circle", { cx: x(u.at), cy: y, r: 3, fill: "var(--surface)", stroke: "var(--ink2)", "stroke-width": 1.5 }));
+    // hit target: full row (gantt) or a 24px column around the update (compact)
+    const hit = gantt ? sv("rect", { class: "hit", x: 0, y: y - rowH / 2, width: W, height: rowH, tabindex: 0 })
+                      : sv("rect", { class: "hit", x: x(u.at) - 6, y: top, width: 12, height: rowH, tabindex: 0 });
+    hit.addEventListener("pointermove", (ev) => showTip(ev.clientX, ev.clientY, u));
+    hit.addEventListener("focus", () => { const b = hit.getBoundingClientRect(); showTip(b.left + 20, b.bottom, u); });
+    hit.addEventListener("pointerleave", hideTip); hit.addEventListener("blur", hideTip);
+    s.insertBefore(hit, s.firstChild);
+  });
+  return s;
+}
+const niceStep = (raw) => { const p = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 5, 10].map((k) => k * p).find((v) => v >= raw); };
+const trunc = (t, n) => t.length > n ? t.slice(0, n - 1) + "…" : t;
+const outcome = (u) => u.status === "delivered" ? (u.cls === "tight" ? "arrived, thin margin" : "arrived")
+  : u.cls === "unavoidable" ? `${u.status} — could not be sent` : u.cls === "lost" ? `${u.status} — lost (savable)` : `${u.status} — not judged`;
+
+function showTip(cx, cy, u) {
+  const t = $("tip");
+  t.replaceChildren(el("b", { text: u.status === "delivered" ? `${nf(u.latency)} ms` : u.status }), document.createTextNode("  "),
+    el("span", { text: u.name }), el("br"),
+    el("span", { class: "tl2", text: `created ${sec(u.at)} · ${outcome(u)}` }), el("br"),
+    el("span", { class: "tl2", text: u.ttl != null ? `deadline ${nf(u.ttl)} ms` + (u.margin != null ? ` · ${nf(u.margin)} ms spare` : "") : "deadline unknown" }),
+    u.ahead != null ? el("br") : null, u.ahead != null ? el("span", { class: "tl2", text: `${nf(u.ahead)} B of video ahead when queued · ${u.attempts} attempt${u.attempts === 1 ? "" : "s"}` }) : null);
+  t.style.display = "block";
+  const bw = t.offsetWidth, bh = t.offsetHeight;
+  t.style.left = Math.min(window.innerWidth - bw - 8, cx + 14) + "px";
+  t.style.top = Math.min(window.innerHeight - bh - 8, cy + 14) + "px";
+}
+function hideTip() { $("tip").style.display = "none"; }
+
+function updateTable(a) {
+  const order = { lost: 0, unknown: 1, tight: 2, unavoidable: 3, ok: 4 };
+  const rows = [...a.updates].sort((p, q) => order[p.cls] - order[q.cls] || (p.at ?? 0) - (q.at ?? 0));
+  const tb = el("tbody", {}, ...rows.map((u) => el("tr", {},
+    el("td", { class: "l", text: u.name }), el("td", { text: sec(u.at) }), el("td", { class: "l", text: outcome(u) }),
+    el("td", { text: u.latency == null ? "—" : nf(u.latency) }), el("td", { text: u.ttl == null ? "—" : nf(u.ttl) }),
+    el("td", { text: u.margin == null ? "—" : nf(u.margin) }), el("td", { text: u.ahead == null ? "—" : nf(u.ahead) }),
+    el("td", { text: String(u.attempts) }))));
+  const head = el("tr", {}, ...["Update", "Created", "Outcome", "Delay ms", "Deadline ms", "Spare ms", "Video ahead B", "Tries"]
+    .map((h, i) => el("th", { class: i === 2 ? "l" : "", text: h })));
+  return el("details", {}, el("summary", { text: `All updates (${a.updates.length}) — problems first` }),
+    el("div", { style: "overflow-x:auto" }, el("table", {}, el("thead", {}, head), tb)));
+}
+
+// ---- wiring ------------------------------------------------------------------
+$("files").addEventListener("change", (e) => { loadFiles(e.target.files); e.target.value = ""; });
+$("caseSel").addEventListener("change", (e) => { state.caseSel = e.target.value; render(); });
+$("theme").addEventListener("change", (e) => {
+  if (e.target.value) document.documentElement.dataset.theme = e.target.value; else delete document.documentElement.dataset.theme;
+});
+let dragDepth = 0;
+addEventListener("dragenter", (e) => { e.preventDefault(); dragDepth++; document.body.classList.add("drop-on"); });
+addEventListener("dragleave", () => { if (--dragDepth <= 0) { dragDepth = 0; document.body.classList.remove("drop-on"); } });
+addEventListener("dragover", (e) => e.preventDefault());
+addEventListener("drop", (e) => { e.preventDefault(); dragDepth = 0; document.body.classList.remove("drop-on"); loadFiles(e.dataTransfer.files); });
+if (location.protocol.startsWith("http")) { $("loadServed").hidden = false; $("loadServed").addEventListener("click", loadServed); }
+(async () => {
+  const q = new URLSearchParams(location.search);
+  if (q.get("theme")) { $("theme").value = q.get("theme"); document.documentElement.dataset.theme = q.get("theme"); }
+  if (q.get("load")) { const n = await loadUrls(q.get("load").split(",")); if (q.get("case")) state.caseSel = q.get("case"); afterLoad(n); }
+  else if (q.has("served")) await loadServed();
+  else render();
+})();
+</script>
+</body>
+</html>

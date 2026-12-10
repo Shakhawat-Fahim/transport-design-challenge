@@ -1,0 +1,21 @@
+{
+  "name": "rc-impossible",
+  "link_bps": 2000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 20000000,
+  "limit_ms": 120000,
+  "commands": [
+    {
+      "id": "too-short",
+      "at_ms": 3000,
+      "ttl_ms": 50
+    },
+    {
+      "id": "normal",
+      "at_ms": 6000,
+      "ttl_ms": 850
+    }
+  ],
+  "outages": []
+}

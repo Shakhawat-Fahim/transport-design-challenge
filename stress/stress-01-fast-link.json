@@ -1,0 +1,21 @@
+{
+  "name": "stress-01-fast-link",
+  "link_bps": 5000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 60000000,
+  "limit_ms": 110000,
+  "commands": [
+    {
+      "id": "log-gauge",
+      "at_ms": 1500,
+      "ttl_ms": 850
+    },
+    {
+      "id": "check-camera",
+      "at_ms": 60000,
+      "ttl_ms": 850
+    }
+  ],
+  "outages": []
+}

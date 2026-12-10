@@ -1,0 +1,36 @@
+{
+  "name": "stress-08-tight-deadline",
+  "link_bps": 2000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 20000000,
+  "limit_ms": 120000,
+  "commands": [
+    {
+      "id": "fast-0",
+      "at_ms": 3000,
+      "ttl_ms": 100
+    },
+    {
+      "id": "fast-1",
+      "at_ms": 20000,
+      "ttl_ms": 100
+    },
+    {
+      "id": "fast-2",
+      "at_ms": 40000,
+      "ttl_ms": 100
+    },
+    {
+      "id": "fast-3",
+      "at_ms": 60000,
+      "ttl_ms": 100
+    },
+    {
+      "id": "fast-4",
+      "at_ms": 79000,
+      "ttl_ms": 100
+    }
+  ],
+  "outages": []
+}

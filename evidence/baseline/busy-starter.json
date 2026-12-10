@@ -1,0 +1,99 @@
+{
+  "scenario": "busy",
+  "policy": {
+    "bulk_rate_bps": 10000000,
+    "bulk_queue_bytes": 180000,
+    "control_first": true,
+    "on_disconnect": "drop"
+  },
+  "limit_ms": 120000,
+  "upload_bytes": 20000000,
+  "upload_received_bytes": 20000000,
+  "upload_complete_ms": 80060,
+  "upload_admitted_bytes": 20000000,
+  "peak_queue_bytes": 180400,
+  "commands": {
+    "log-gauge": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 2260,
+      "latency_ms": 760
+    },
+    "log-debris": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 2960,
+      "latency_ms": 760
+    },
+    "check-camera": {
+      "status": "delivered",
+      "attempts": 1,
+      "resolved_ms": 10770,
+      "latency_ms": 770
+    }
+  },
+  "events": [
+    {
+      "at_ms": 1500,
+      "event": "command_created",
+      "command": "log-gauge"
+    },
+    {
+      "at_ms": 1500,
+      "event": "command_queued",
+      "command": "log-gauge",
+      "bytes_ahead": 177000
+    },
+    {
+      "at_ms": 2200,
+      "event": "command_created",
+      "command": "log-debris"
+    },
+    {
+      "at_ms": 2200,
+      "event": "command_queued",
+      "command": "log-debris",
+      "bytes_ahead": 177200
+    },
+    {
+      "at_ms": 2260,
+      "event": "command_delivered",
+      "command": "log-gauge"
+    },
+    {
+      "at_ms": 2960,
+      "event": "command_delivered",
+      "command": "log-debris"
+    },
+    {
+      "at_ms": 10000,
+      "event": "command_created",
+      "command": "check-camera"
+    },
+    {
+      "at_ms": 10000,
+      "event": "command_queued",
+      "command": "check-camera",
+      "bytes_ahead": 178000
+    },
+    {
+      "at_ms": 10770,
+      "event": "command_delivered",
+      "command": "check-camera"
+    },
+    {
+      "at_ms": 80060,
+      "event": "upload_complete",
+      "bytes": 20000000
+    }
+  ],
+  "command_metrics": {
+    "delivered": 3,
+    "expired": 0,
+    "dropped": 0,
+    "pending": 0,
+    "p50_ms": 760,
+    "p90_ms": 770,
+    "p99_ms": 770
+  }
+}

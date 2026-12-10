@@ -1,0 +1,227 @@
+{
+  "name": "stress-04-flapping",
+  "link_bps": 2000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 20000000,
+  "limit_ms": 110000,
+  "commands": [
+    {
+      "id": "routine-001",
+      "at_ms": 1000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-005",
+      "at_ms": 5000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-009",
+      "at_ms": 9000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-013",
+      "at_ms": 13000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-017",
+      "at_ms": 17000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-021",
+      "at_ms": 21000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-025",
+      "at_ms": 25000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-029",
+      "at_ms": 29000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-033",
+      "at_ms": 33000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-037",
+      "at_ms": 37000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-041",
+      "at_ms": 41000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-045",
+      "at_ms": 45000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-049",
+      "at_ms": 49000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-053",
+      "at_ms": 53000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-057",
+      "at_ms": 57000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-061",
+      "at_ms": 61000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-065",
+      "at_ms": 65000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-069",
+      "at_ms": 69000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-073",
+      "at_ms": 73000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-077",
+      "at_ms": 77000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-081",
+      "at_ms": 81000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-085",
+      "at_ms": 85000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-089",
+      "at_ms": 89000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-093",
+      "at_ms": 93000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "routine-097",
+      "at_ms": 97000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "tag-0",
+      "at_ms": 5500,
+      "ttl_ms": 3000
+    },
+    {
+      "id": "tag-1",
+      "at_ms": 13500,
+      "ttl_ms": 3000
+    },
+    {
+      "id": "tag-2",
+      "at_ms": 21500,
+      "ttl_ms": 3000
+    },
+    {
+      "id": "tag-3",
+      "at_ms": 29500,
+      "ttl_ms": 3000
+    },
+    {
+      "id": "tag-4",
+      "at_ms": 37500,
+      "ttl_ms": 3000
+    },
+    {
+      "id": "tag-5",
+      "at_ms": 45500,
+      "ttl_ms": 3000
+    },
+    {
+      "id": "tag-6",
+      "at_ms": 53500,
+      "ttl_ms": 3000
+    },
+    {
+      "id": "tag-7",
+      "at_ms": 61500,
+      "ttl_ms": 3000
+    },
+    {
+      "id": "tag-8",
+      "at_ms": 69500,
+      "ttl_ms": 3000
+    },
+    {
+      "id": "tag-9",
+      "at_ms": 77500,
+      "ttl_ms": 3000
+    }
+  ],
+  "outages": [
+    [
+      5000,
+      6500
+    ],
+    [
+      13000,
+      14500
+    ],
+    [
+      21000,
+      22500
+    ],
+    [
+      29000,
+      30500
+    ],
+    [
+      37000,
+      38500
+    ],
+    [
+      45000,
+      46500
+    ],
+    [
+      53000,
+      54500
+    ],
+    [
+      61000,
+      62500
+    ],
+    [
+      69000,
+      70500
+    ],
+    [
+      77000,
+      78500
+    ]
+  ]
+}

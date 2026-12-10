@@ -1,0 +1,31 @@
+{
+  "name": "stress-02-slow-link",
+  "link_bps": 1000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 20000000,
+  "limit_ms": 200000,
+  "commands": [
+    {
+      "id": "op-0",
+      "at_ms": 1500,
+      "ttl_ms": 850
+    },
+    {
+      "id": "op-1",
+      "at_ms": 30000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "op-2",
+      "at_ms": 90000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "op-3",
+      "at_ms": 150000,
+      "ttl_ms": 850
+    }
+  ],
+  "outages": []
+}

@@ -1,0 +1,26 @@
+{
+  "name": "stress-09-status-after-outage",
+  "link_bps": 2000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 20000000,
+  "limit_ms": 125000,
+  "commands": [
+    {
+      "id": "replay-tag",
+      "at_ms": 31000,
+      "ttl_ms": 3000
+    },
+    {
+      "id": "camera-status",
+      "at_ms": 32500,
+      "ttl_ms": 1000
+    }
+  ],
+  "outages": [
+    [
+      30000,
+      33000
+    ]
+  ]
+}

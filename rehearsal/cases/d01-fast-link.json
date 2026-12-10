@@ -1,0 +1,21 @@
+{
+  "name": "rc-fast-link",
+  "link_bps": 12000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 80000000,
+  "limit_ms": 80000,
+  "commands": [
+    {
+      "id": "a",
+      "at_ms": 2000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "b",
+      "at_ms": 40000,
+      "ttl_ms": 850
+    }
+  ],
+  "outages": []
+}

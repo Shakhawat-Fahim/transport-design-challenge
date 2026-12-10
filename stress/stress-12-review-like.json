@@ -1,0 +1,46 @@
+{
+  "name": "stress-12-review-like",
+  "link_bps": 2000000,
+  "one_way_ms": 50,
+  "router_queue_bytes": 262144,
+  "upload_bytes": 20000000,
+  "limit_ms": 125000,
+  "commands": [
+    {
+      "id": "log-gauge",
+      "at_ms": 10000,
+      "ttl_ms": 850
+    },
+    {
+      "id": "log-debris",
+      "at_ms": 10700,
+      "ttl_ms": 850
+    },
+    {
+      "id": "before",
+      "at_ms": 49000,
+      "ttl_ms": 1200
+    },
+    {
+      "id": "camera-status",
+      "at_ms": 51000,
+      "ttl_ms": 500
+    },
+    {
+      "id": "replay-tag",
+      "at_ms": 52800,
+      "ttl_ms": 1500
+    },
+    {
+      "id": "after",
+      "at_ms": 53500,
+      "ttl_ms": 1200
+    }
+  ],
+  "outages": [
+    [
+      50000,
+      53000
+    ]
+  ]
+}
